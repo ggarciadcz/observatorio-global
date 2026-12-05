@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatorio Global — propuesta B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap">
+<style>
+body.cc-on,body.cc-on *{cursor:none}
+body.cc-on input,body.cc-on textarea{cursor:text}
+
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE00;outline-offset:3px}
+@supports not selector(::-webkit-scrollbar){.hscroll{scrollbar-color:#D6AE00 #00142e}}
+.hscroll::-webkit-scrollbar{height:14px;background:#00142e}
+.hscroll::-webkit-scrollbar-track{background:#00142e;border-top:1px solid rgba(255,255,255,.14)}
+.hscroll::-webkit-scrollbar-thumb{background:#D6AE00;border-radius:0;border:3px solid #00142e}
+.hscroll::-webkit-scrollbar-thumb:hover{background:#f7e24b}
+.tlist{scrollbar-width:none;-ms-overflow-style:none}
+.tlist::-webkit-scrollbar{display:none;width:0;height:0}
+@keyframes coverIn{from{opacity:0;transform:translateY(130%) scale(.9)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes expandIn{from{clip-path:inset(12% 14% 12% 14%);opacity:.4}to{clip-path:inset(0 0 0 0 round 0)}}
+.ycard{flex:0 0 clamp(300px,24vw,380px);background:#e4e0d1;color:#012f63;transition:flex-basis .7s cubic-bezier(.2,.8,.2,1),background .5s,color .5s}
+.ycard:hover,.ycard:focus-visible{flex-basis:clamp(380px,32vw,500px);background:#012f63;color:#fff}
+.ycard .ya{opacity:0;transition:opacity .4s}
+.ycard:hover .ya,.ycard:focus-visible .ya{opacity:1}
+.yrow::-webkit-scrollbar{display:none;width:0;height:0}
+.paper{background-color:#f8f5ee;background-image:radial-gradient(ellipse at 50% 45%,rgba(255,255,253,.7),rgba(150,138,112,.07) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .38  0 0 0 0 .30  0 0 0 .20 -.02'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .4  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");background-size:100% 100%,300px 300px,500px 500px}
+.sq::placeholder{color:#a69d90;opacity:1}
+.srow:hover .stt,.srow:focus-visible .stt{color:#6f5b45}
+.frow:hover{color:#6f5b45}
+.sbn::-webkit-scrollbar{display:none;width:0;height:0}
+.sbs::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+.sbs::-webkit-scrollbar-track{background:transparent}
+.sbs::-webkit-scrollbar-thumb{background:rgba(111,91,69,.4);border-radius:6px}
+.sbs::-webkit-scrollbar-thumb:hover{background:#6f5b45}
+@supports not selector(::-webkit-scrollbar){.sbs{scrollbar-width:thin;scrollbar-color:rgba(111,91,69,.5) transparent}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+
+
+<div style="position:relative;width:100%;height:100vh;min-height:0;overflow:hidden;background:#ffffff;color:#012f63;font-family:'Inter Tight',system-ui,sans-serif">
+
+  <!-- HERO -->
+  <div data-nocur style="position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:72px;opacity:{{heroO}};pointer-events:{{heroPE}};transition:opacity .6s">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 32px;gap:22px;opacity:{{heroO}};transform:translateY({{titleY}});transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s">
+      <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8a6d00;font-weight:500">{{t.demo}}</div>
+      <h1 style="margin:0;font-size:clamp(52px,10.5vh,104px);line-height:.95;font-weight:600;letter-spacing:-.035em">Observatorio<br>Global</h1>
+      <p style="margin:0;max-width:640px;font-family:'Source Serif 4',serif;font-size:21px;line-height:1.45;color:#5b6078">{{t.sub}}. {{t.sub2}}.</p>
+      <button onClick="{{goCards}}" style="margin-top:8px;background:#024693;color:#fff;border-radius:999px;padding:18px 34px;font-size:17px;font-weight:500;display:flex;align-items:center;gap:12px">{{t.explore}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D6AE00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div style="height:clamp(170px,30vh,300px);overflow:hidden;transform:translateY({{tickerY}});transition:transform .9s cubic-bezier(.6,0,.2,1)">
+      <div style="display:flex;align-items:stretch;gap:20px;width:max-content;height:calc(100% - 20px);animation:marquee 80s linear infinite">
+        <sc-for list="{{ticker}}" as="c" hint-placeholder-count="6">
+          <div style="flex:0 0 200px;height:100%;position:relative;box-sizing:border-box;border-radius:8px;overflow:hidden;background:{{c.bg}};color:#fff">
+            <img src="{{c.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+            <span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,46,.9),rgba(0,20,46,.12) 62%,rgba(0,20,46,.5))"></span>
+            <span style="position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%;box-sizing:border-box;padding:16px">
+              <span style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.9"><span>Observatorio Global</span><span>{{c.year}}</span></span>
+              <span style="display:block">
+                <span style="display:block;width:28px;height:3px;background:#f7e24b;margin-bottom:10px"></span>
+                <span style="display:block;height:2.1em;font-family:'Source Serif 4',serif;font-size:26px;font-weight:400;letter-spacing:-.015em;line-height:1.05">{{c.cat}}</span>
+                <span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;height:3.75em;margin-top:10px;font-size:13px;font-weight:500;line-height:1.25;opacity:.92">{{c.title}}</span>
+              </span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTADO / AÑOS -->
+  <div style="position:absolute;inset:0;z-index:5;background:#ffffff;padding-top:72px;overflow-y:auto;opacity:{{listO}};pointer-events:{{listPE}};transition:opacity .5s">
+    <sc-if value="{{isYears}}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:0 16px 16px;animation:fadeUp .6s both">
+        <h2 style="margin:6px 0 22px 10px;font-family:'Source Serif 4',serif;font-weight:400;font-size:42px;letter-spacing:-.01em;color:#012f63">{{t.yearsTitle}}</h2>
+        <div class="hrow yrow" style="flex:1;min-height:0;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">
+          <sc-for list="{{yearCards}}" as="y" hint-placeholder-count="6">
+            <button class="ycard" onClick="{{y.pick}}" aria-label="{{y.year}}" style="position:relative;height:100%;border-radius:6px;padding:0;overflow:hidden;box-sizing:border-box">
+              <span aria-hidden="true" style="position:absolute;left:0;right:0;top:110px;bottom:190px;display:flex;align-items:flex-end;justify-content:center;font-family:'Source Serif 4',serif;font-size:clamp(84px,8vw,128px);line-height:.78;letter-spacing:-.02em">{{y.year}}</span>
+              <span class="ya" style="position:absolute;left:28px;right:28px;top:26px;font-size:21px;line-height:1.35"><span style="color:#f7e24b">→</span>&nbsp; {{y.desc}}</span>
+              <span style="position:absolute;left:28px;right:28px;bottom:92px;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.01em">{{y.count}}</span>
+              <span style="position:absolute;left:28px;right:28px;bottom:26px;border-top:1.5px solid currentColor;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:20px"><span>({{y.n}})</span><span class="ya" style="width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center">→</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+      <div class="hscroll" style="position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;background:#00142e;animation:fadeUp .6s both">
+        <div style="flex:0 0 100%;min-width:960px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 8% 60px;gap:22px;background:#00142e;color:#fff;margin-right:-48px;clip-path:polygon(0 0,100% 0,calc(100% - 48px) 100%,0 100%)">
+          <div style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;opacity:.85">{{listKicker}}</div>
+          <div style="width:130px;height:110px;color:#D6AE00">
+            <sc-if value="{{i0}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 340" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:100%;height:100%"><path d="M30 310H380M30 310V30"/><rect x="70" y="220" width="40" height="90"/><rect x="140" y="180" width="40" height="130"/><rect x="210" y="130" width="40" height="180"/><rect x="280" y="160" width="40" height="150"/></svg></sc-if>
+            <sc-if value="{{i1}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 340" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:100%;height:100%"><circle cx="200" cy="170" r="140"/><ellipse cx="200" cy="170" rx="60" ry="140"/><path d="M60 170H340M85 100H315M85 240H315M200 30V310"/></svg></sc-if>
+            <sc-if value="{{i2}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 340" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:100%;height:100%"><rect x="80" y="170" width="240" height="140"/><path d="M140 170H260"/><rect x="160" y="40" width="80" height="130"/><path d="M180 100L196 116L226 76"/></svg></sc-if>
+            <sc-if value="{{i3}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 340" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:100%;height:100%"><path d="M200 90C150 60 90 60 40 80V290C90 270 150 270 200 300C250 270 310 270 360 290V80C310 60 250 60 200 90Z"/><path d="M200 90V300"/></svg></sc-if>
+            <sc-if value="{{i4}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 340" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:100%;height:100%"><path d="M60 110L200 40L340 110Z"/><path d="M60 128H340"/><rect x="88" y="150" width="34" height="130"/><rect x="183" y="150" width="34" height="130"/><rect x="278" y="150" width="34" height="130"/><path d="M50 300H350"/></svg></sc-if>
+            <sc-if value="{{i5}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 340" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:100%;height:100%"><rect x="30" y="160" width="70" height="150"/><rect x="115" y="90" width="80" height="220"/><rect x="210" y="180" width="60" height="130"/><path d="M15 310H385"/><circle cx="325" cy="215" r="20"/><path d="M297 310V262Q325 238 353 262V310"/></svg></sc-if>
+          </div>
+          <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:400;font-size:92px;line-height:1;letter-spacing:-.01em;text-transform:uppercase;max-width:1000px">{{listTitle}}</h2>
+          <p style="margin:0;font-size:20px;font-weight:500">{{countText}}</p>
+          <div style="color:#f7e24b;font-size:17px;margin-top:6px;border-bottom:1px solid #f7e24b;padding-bottom:2px">{{t.slide}} →</div>
+          <div style="position:absolute;left:0;right:7%;bottom:40px;border-top:1.5px solid #fff;padding-top:22px;display:flex;justify-content:center;align-items:center;font-size:20px"><span>{{rangeText}}</span><span style="position:absolute;right:0;width:44px;height:44px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center">→</span></div>
+        </div>
+        <div class="pnl" style="flex:0 0 74%;min-width:980px;margin-right:-48px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;padding:104px 80px 56px 120px;gap:22px;background:{{heroBg}};color:{{heroFg}};clip-path:polygon(48px 0,100% 0,calc(100% - 48px) 100%,0 100%)">
+          <div style="display:flex;align-items:baseline;gap:18px;flex:0 0 auto">
+            <span style="font-family:'Source Serif 4',serif;font-size:132px;font-weight:400;letter-spacing:-.03em;line-height:.9">{{rowCount}}</span>
+            <span style="font-size:22px;font-weight:500">{{countText}}</span>
+          </div>
+          <div style="border-top:1px solid currentColor;opacity:.5;flex:0 0 auto"></div>
+          <div class="tlist" style="flex:0 0 auto;overflow-x:auto;overflow-y:hidden;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:calc((100% - 44px) / 2);column-gap:44px;align-content:start;padding-bottom:14px">
+            <sc-for list="{{panels}}" as="p" hint-placeholder-count="6">
+              <button onClick="{{p.go}}" style="display:flex;align-items:center;gap:16px;text-align:left;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22);color:inherit;width:100%">
+                <span style="flex:0 0 36px;height:36px;border-radius:50%;background:#f7e24b;color:#012f63;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">{{p.n}}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+                  <span style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2">{{p.title}}</span>
+                  <span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75">{{p.date}}{{p.rt}}</span>
+                </span>
+                <span style="flex:0 0 auto;font-size:18px" aria-hidden="true">→</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-for list="{{panels}}" as="p" hint-placeholder-count="3">
+          <div class="pnl" style="flex:0 0 90%;min-width:1180px;margin-right:-48px;box-sizing:border-box;position:relative;display:flex;background:{{p.pbg}};color:{{p.pfg}};clip-path:polygon(48px 0,100% 0,calc(100% - 48px) 100%,0 100%)">
+            <button onClick="{{p.pick}}" aria-label="{{p.title}}" style="position:relative;flex:0 0 40%;align-self:stretch;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:0 40px 56px 96px;background:{{p.bg}};color:#ffffff;overflow:hidden">
+              <img src="{{p.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+              <span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,46,.8),rgba(0,20,46,0) 55%)"></span>
+              <span style="position:relative;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.9">{{p.cat}}</span>
+              <span style="font-family:'Source Serif 4',serif;position:relative;font-size:136px;font-weight:400;letter-spacing:-.02em;line-height:.9">{{p.year}}</span>
+            </button>
+            <div style="flex:1;min-width:0;box-sizing:border-box;padding:130px 90px 56px 72px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+              <div style="display:flex;align-items:center;gap:12px;font-size:20px"><span style="width:44px;height:44px;border-radius:50%;background:#f7e24b;color:#012f63;display:flex;align-items:center;justify-content:center;font-size:16px">{{p.n}}</span>{{p.date}}</div>
+              <div style="border-top:1px solid {{p.pfg}};padding-top:26px;display:flex;flex-direction:column;gap:20px">
+                <button onClick="{{p.pick}}" style="font-family:'Source Serif 4',serif;font-size:42px;line-height:1.15;font-weight:400">{{p.title}}</button>
+                <p style="margin:0;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.6;opacity:.9">{{p.p1}}</p>
+                <p style="margin:0;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.6;opacity:.9">{{p.p2}}</p>
+                <button onClick="{{p.pick}}" style="align-self:flex-start;font-size:16px;font-weight:500;border-bottom:1.5px solid #D6AE00;padding-bottom:2px">{{t.readcol}} →</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- TARJETAS -->
+  <div style="position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;padding:72px 16px 16px;box-sizing:border-box;background:{{cardsBg}};pointer-events:{{cardsPE}};transition:background .6s">
+    <h2 style="margin:6px 0 22px 10px;font-family:'Source Serif 4',serif;font-weight:400;font-size:42px;letter-spacing:-.01em;color:#012f63;opacity:{{cardsO}};transition:opacity .5s">{{t.cardsTitle}}</h2>
+    <div style="flex:1;min-height:0;display:flex;gap:10px" onMouseLeave="{{leave}}">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+        <button onClick="{{c.pick}}" onMouseEnter="{{c.enter}}" onFocus="{{c.enter}}" aria-label="{{c.name}}" style="position:relative;flex:{{c.flex}} 1 0;min-width:0;border-radius:6px;padding:0;overflow:hidden;background:{{c.rbg}};color:{{c.nfg}};transform:translateY({{c.ty}});transition:flex .7s cubic-bezier(.2,.8,.2,1),background .5s,transform .9s cubic-bezier(.2,.8,.2,1) {{c.delay}}ms">
+          <span aria-hidden="true" style="position:absolute;left:0;right:0;top:110px;bottom:190px;display:flex;align-items:flex-end;justify-content:center;font-family:'Source Serif 4',serif;font-size:230px;line-height:.78;color:#ffffff;overflow:hidden">{{c.l1}}<sc-if value="{{c.amp}}" hint-placeholder-val="{{ true }}"><span style="font-size:.42em;color:#D6AE00;align-self:center;margin:0 .06em">&amp;</span></sc-if>{{c.l2}}</span>
+          <span style="position:absolute;left:28px;right:28px;top:26px;font-size:21px;line-height:1.35;opacity:{{c.show}};transition:opacity .4s"><span style="color:#f7e24b">→</span>&nbsp; {{c.desc}}</span>
+          <span style="position:absolute;left:28px;right:28px;bottom:92px;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.01em">{{c.name}}</span>
+          <span style="position:absolute;left:28px;right:28px;bottom:26px;border-top:1.5px solid currentColor;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:20px"><span>({{c.n}})</span><span style="opacity:{{c.show}};transition:opacity .4s;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center">→</span></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- CABECERA -->
+  <div style="position:absolute;top:0;left:0;right:0;height:72px;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;color:{{hc}};mix-blend-mode:{{hb}};opacity:{{headO}};transition:color .5s,opacity .5s">
+    <div style="display:flex;gap:28px;font-size:15px;font-weight:500">
+      <button onClick="{{goCards}}">{{t.temas}}</button>
+      <button onClick="{{goYears}}">{{t.anos}}</button>
+    </div>
+    <button onClick="{{goHome}}" style="font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase">Observatorio Global</button>
+    <div style="display:flex;gap:24px;justify-content:flex-end;align-items:center;font-size:15px;font-weight:500">
+      <button onClick="{{openSearch}}" style="display:flex;align-items:center;gap:8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>{{t.buscar}}</button>
+      <span style="display:flex;gap:6px"><button onClick="{{setEs}}" style="opacity:{{esO}}">ES</button><span aria-hidden="true">/</span><button onClick="{{setEn}}" style="opacity:{{enO}}">EN</button></span>
+    </div>
+  </div>
+
+  <sc-if value="{{showExit}}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{exitTopic}}" style="position:absolute;top:16px;right:250px;z-index:45;background:#f7e24b;color:#012f63;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:500">← {{t.exit}}</button>
+  </sc-if>
+
+  <!-- BUSCADOR -->
+  <sc-if value="{{searchOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="paper" style="position:absolute;inset:0;z-index:60;color:#2b2722;padding:96px 48px 0;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;animation:fadeUp .4s both">
+      <button onClick="{{closeSearch}}" style="position:absolute;top:24px;right:32px;font-size:15px;font-weight:500">{{t.close}} ✕</button>
+      <input class="sq" type="text" placeholder="{{t.ph}}" aria-label="{{t.ph}}" value="{{q}}" onChange="{{onQ}}" style="flex:0 0 auto;width:100%;box-sizing:border-box;background:none;border:0;border-bottom:2px solid #6f5b45;color:#2b2722;font-family:'Source Serif 4',serif;font-size:56px;font-weight:400;letter-spacing:-.02em;padding:8px 0 16px">
+      <div class="hprev" style="position:fixed;left:0;top:0;width:300px;height:380px;pointer-events:none;z-index:70;overflow:hidden;background:#d9d3c3;opacity:{{hvO}};transition:opacity .25s"><img src="{{hvImg}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div style="flex:1;min-height:0;display:flex;gap:clamp(56px,14vw,200px);padding-top:24px">
+        <aside class="sbn" style="flex:0 0 clamp(230px,20vw,300px);overflow-y:auto;padding-bottom:32px;scrollbar-width:none">
+          <div style="border-bottom:1px solid rgba(43,39,34,.18)">
+            <button onClick="{{tgC}}" aria-label="{{t.temas}}" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 0;font-family:'Source Serif 4',serif;font-size:21px;font-weight:400">{{t.temas}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{rotC}});transition:transform .3s" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <sc-if value="{{openC}}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;padding:0 0 16px">
+                <sc-for list="{{catS}}" as="k" hint-placeholder-count="6">
+                  <button class="frow" onClick="{{k.pick}}" style="display:flex;align-items:center;gap:10px;width:100%;padding:7px 0;font-size:15px;line-height:1.25;color:{{k.fg}};font-weight:{{k.w}}">
+                    <span style="flex:0 0 auto;width:12px;height:12px;border-radius:50%;border:1.5px solid #6f5b45;background:{{k.dot}}"></span>
+                    <span style="flex:1;min-width:0">{{k.label}}</span>
+                    <span style="font-size:12px;color:#8a8176;font-weight:400">{{k.n}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="border-bottom:1px solid rgba(43,39,34,.18)">
+            <button onClick="{{tgY}}" aria-label="{{t.anos}}" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 0;font-family:'Source Serif 4',serif;font-size:21px;font-weight:400">{{t.anos}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{rotY}});transition:transform .3s" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <sc-if value="{{openY}}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;padding:0 0 16px">
+                <sc-for list="{{yearS}}" as="k" hint-placeholder-count="6">
+                  <button class="frow" onClick="{{k.pick}}" style="display:flex;align-items:center;gap:10px;width:100%;padding:7px 0;font-size:15px;line-height:1.25;color:{{k.fg}};font-weight:{{k.w}}">
+                    <span style="flex:0 0 auto;width:12px;height:12px;border-radius:50%;border:1.5px solid #6f5b45;background:{{k.dot}}"></span>
+                    <span style="flex:1;min-width:0">{{k.label}}</span>
+                    <span style="font-size:12px;color:#8a8176;font-weight:400">{{k.n}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="border-bottom:1px solid rgba(43,39,34,.18)">
+            <button onClick="{{tgT}}" aria-label="{{t.tags}}" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 0;font-family:'Source Serif 4',serif;font-size:21px;font-weight:400">{{t.tags}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{rotT}});transition:transform .3s" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <sc-if value="{{openT}}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;padding:0 0 16px">
+                <sc-for list="{{tagS}}" as="k" hint-placeholder-count="6">
+                  <button class="frow" onClick="{{k.pick}}" style="display:flex;align-items:center;gap:10px;width:100%;padding:7px 0;font-size:15px;line-height:1.25;color:{{k.fg}};font-weight:{{k.w}}">
+                    <span style="flex:0 0 auto;width:12px;height:12px;border-radius:50%;border:1.5px solid #6f5b45;background:{{k.dot}}"></span>
+                    <span style="flex:1;min-width:0">{{k.label}}</span>
+                    <span style="font-size:12px;color:#8a8176;font-weight:400">{{k.n}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </aside>
+        <section class="sbs" style="flex:1;min-width:0;overflow-y:auto;padding-bottom:32px">
+          <p style="margin:6px 0 4px;font-family:'Source Serif 4',serif;font-size:18px;color:#8a8176">{{listCount}}</p>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px" onMouseLeave="{{hvOff}}">
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+              <button class="srow" onClick="{{r.pick}}" onMouseEnter="{{r.hov}}" onFocus="{{r.hov}}" style="display:flex;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(43,39,34,.14);width:100%">
+                <span style="font-family:'Source Serif 4',serif;flex:0 0 52px;font-size:20px;font-weight:400;color:#8a8176">{{r.year}}</span>
+                <span style="display:flex;flex-direction:column;gap:6px"><span class="stt" style="font-family:'Source Serif 4',serif;font-size:21px;font-weight:400;line-height:1.25;color:#2b2722;transition:color .25s">{{r.title}}</span><span style="font-size:13px;color:#8a8176">{{r.cat}} · {{r.date}}{{r.rt}}</span></span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- COLUMNA ABIERTA -->
+  <sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:70;background:#f4f1ea;display:flex;animation:expandIn .7s cubic-bezier(.2,.8,.2,1) both">
+      <div style="flex:0 0 38%;box-sizing:border-box;padding:40px;display:flex;flex-direction:column;justify-content:space-between;background:{{op.bg}};color:{{op.fg}}">
+        <button onClick="{{closeOpen}}" style="font-size:15px;font-weight:500">← {{t.close}}</button>
+        <div>
+          <div style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85">{{op.cat}}</div>
+          <div style="font-family:'Source Serif 4',serif;font-size:200px;font-weight:400;letter-spacing:-.02em;line-height:.9">{{op.year}}</div>
+        </div>
+      </div>
+      <div style="flex:1;box-sizing:border-box;padding:72px 80px;overflow-y:auto;display:flex;flex-direction:column;gap:22px;max-width:960px">
+        <div style="display:flex;flex-direction:column;gap:40px;font-size:14px;color:#5b6078"><div>Leonel Fernández · Observatorio Global</div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="display:inline-flex;align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="4.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><circle cx="12" cy="15.2" r="1.5" fill="currentColor" stroke="none"/></svg>{{op.date}}</span><span style="display:{{op.rtd}};align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>{{op.rt2}}</span></div></div>
+        <h2 style="margin:0;font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.03em">{{op.title}}</h2>
+        <sc-if value="{{op.real}}" hint-placeholder-val="{{ false }}"><img src="{{op.fimg}}" alt="" style="width:100%;height:340px;object-fit:cover;display:block;background:#012f63"></sc-if>
+        <sc-for list="{{opParas}}" as="q" hint-placeholder-count="6">
+          <p style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};font-style:{{q.fst}};color:{{q.col}}">{{q.tx}}</p>
+        </sc-for>
+        <sc-if value="{{op.sample}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8a6d00;letter-spacing:.08em;text-transform:uppercase">Texto de muestra — esta columna aún no está cargada</span></sc-if>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+          <a href="{{op.url}}" target="_blank" style="background:#024693;color:#fff;border-radius:0;padding:15px 28px;font-size:16px;font-weight:500;text-decoration:none">{{t.read}} ↗</a>
+          <span style="font-size:13px;color:#5b6078">{{t.orig}}</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- INTRO -->
+  <div data-nocur style="position:absolute;inset:0;z-index:80;background:#012f63;overflow:hidden;opacity:{{introO}};pointer-events:{{introPE}};transition:opacity .8s">
+    <sc-for list="{{introCovers}}" as="c" hint-placeholder-count="8">
+      <div style="position:absolute;left:50%;top:50%;margin:-150px 0 0 -105px;transform:translate({{c.x}}px,{{c.y}}px) rotate({{c.r}}deg)">
+        <div style="width:210px;height:300px;position:relative;box-sizing:border-box;overflow:hidden;background:{{c.bg}};color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:coverIn .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:{{c.delay}}s">
+            <img src="{{c.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+            <span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,46,.9),rgba(0,20,46,.12) 62%,rgba(0,20,46,.5))"></span>
+            <span style="position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%;box-sizing:border-box;padding:16px">
+              <span style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.9"><span>Observatorio Global</span><span>{{c.year}}</span></span>
+              <span style="display:block">
+                <span style="display:block;width:28px;height:3px;background:#f7e24b;margin-bottom:10px"></span>
+                <span style="display:block;height:2.1em;font-family:'Source Serif 4',serif;font-size:28px;font-weight:400;letter-spacing:-.015em;line-height:1.05">{{c.cat}}</span>
+                <span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;height:3.75em;margin-top:10px;font-size:13px;font-weight:500;line-height:1.25;opacity:.92">{{c.title}}</span>
+              </span>
+            </span>
+          </div>
+      </div>
+    </sc-for>
+    <button onClick="{{skip}}" style="position:absolute;right:32px;bottom:28px;color:#fff;font-size:15px;font-weight:500;opacity:.85">{{t.skip}} →</button>
+  </div>
+</div>
+
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  _initCursor() {
+    if (this._cur) return;
+    const cur = document.createElement('div');
+    cur.style.cssText = 'position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:0;pointer-events:none;z-index:99999;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s,width .25s,height .25s,margin .25s,background .25s,box-shadow .25s,color .25s';
+    cur.innerHTML = '<div class="gl-e" style="position:absolute;inset:0;border-radius:50%;opacity:1;transition:opacity .25s"></div><div class="gl-t" style="position:absolute;inset:0;border-radius:50%;background:none;opacity:1;transition:opacity .25s"></div><div class="gl-s" style="position:absolute;inset:0;border-radius:50%;opacity:1;transition:opacity .25s"></div>' + '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:relative;z-index:3;opacity:0;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95));transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .25s"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+    document.body.appendChild(cur); this._cur = cur;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none';
+    svg.innerHTML = '<filter id="gc-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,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" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="b"/><feDisplacementMap in="b" in2="m" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    this._cursvg = null;
+    const arr = cur.querySelector('svg'), gE = cur.querySelector('.gl-e'), gT = cur.querySelector('.gl-t'), gS = cur.querySelector('.gl-s');
+    gE.style.backdropFilter = gE.style.webkitBackdropFilter = 'blur(2px)'; gE.style.backdropFilter = gE.style.webkitBackdropFilter = 'none';
+    let big = false;
+    let dir = 1, acc = 0, lx = 0, sc = null, over = false;
+    const isLight = t => {
+      for (let n = t; n && n.nodeType === 1; n = n.parentElement) {
+        const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || +m[3] > 0.5)) return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) > 150;
+      }
+      return true;
+    };
+    const portada = () => Array.prototype.some.call(document.querySelectorAll('[data-nocur]'), e => getComputedStyle(e).pointerEvents !== 'none');
+    const hide = () => { document.body.classList.remove('cc-on'); if (over) { over = false; cur.style.opacity = '0'; } };
+    const upd = () => {
+      let show = false;
+      if (sc) {
+        const atS = sc.scrollLeft <= 2, atE = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
+        show = !((dir < 0 && atS) || (dir > 0 && atE));
+        arr.style.transform = 'rotate(' + (dir < 0 ? 180 : 0) + 'deg)';
+      }
+      if (big) show = false;
+      arr.style.opacity = show ? '1' : '0'; cur.style.opacity = show ? '1' : '0'; document.body.classList.toggle('cc-on', show);
+      const sz = big ? 66 : show ? 54 : 40;
+      cur.style.width = cur.style.height = sz + 'px';
+      cur.style.margin = (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px';
+    };
+    this._cm = e => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t || portada()) { document.body.classList.remove('cc-on'); hide(); lx = e.clientX; return; }
+      document.body.classList.add('cc-on');
+      if (t.closest('input,textarea,select')) { hide(); lx = e.clientX; return; }
+      big = !!t.closest('button,a,label');
+      let host = t.closest('.rscroll,.hscroll,.hrow') || (t.closest('.paper') && document.querySelector('.rscroll'));
+      if (host) this._ch = Date.now(); else if (sc && Date.now() - (this._ch || 0) < 400) host = sc;
+      if (host !== sc) { sc = host; acc = 0; }
+      const light = isLight(t), now = Date.now();
+      if (t.closest('.msec,h1,h2,h3,p,li,.paper')) this._ct = now;
+      const onTxt = now - (this._ct || 0) < 350;
+      cur.style.color = '#111';
+      cur.style.boxShadow = 'none';
+      const px = this._px === undefined ? e.clientX : this._px, py = this._py === undefined ? e.clientY : this._py;
+      this._vx = (this._vx || 0) * 0.75 + (e.clientX - px) * 0.25; this._vy = (this._vy || 0) * 0.75 + (e.clientY - py) * 0.25; this._px = e.clientX; this._py = e.clientY;
+      const hx = Math.max(-6, Math.min(6, 2 - this._vx * 0.6)), hy = Math.max(-6, Math.min(6, 3 - this._vy * 0.6));
+      gS.style.boxShadow = 'none';
+      const dx = e.clientX - lx; lx = e.clientX;
+      if (dx * acc < 0) acc = 0;
+      acc += dx;
+      if (Math.abs(acc) > 9) dir = acc > 0 ? 1 : -1;
+      cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+      if (!over) { over = true; cur.style.opacity = '1'; }
+      upd();
+    };
+    this._cw = e => { const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (d) { dir = d > 0 ? 1 : -1; acc = 0; } };
+    this._cs = () => { if (over) upd(); };
+    this._cl = () => { hide(); sc = null; };
+    document.addEventListener('mousemove', this._cm, { passive: true });
+    document.addEventListener('wheel', this._cw, { passive: true });
+    document.addEventListener('scroll', this._cs, { passive: true, capture: true });
+    document.documentElement.addEventListener('mouseleave', this._cl);
+  }
+  _killCursor() {
+    try {
+      document.removeEventListener('mousemove', this._cm); document.removeEventListener('wheel', this._cw);
+      document.removeEventListener('scroll', this._cs, true); document.documentElement.removeEventListener('mouseleave', this._cl);
+      document.body.classList.remove('cc-on'); this._cur && this._cur.remove(); this._cursvg && this._cursvg.remove(); this._cur = null;
+    } catch (e) {}
+  }
+  componentDidMount() {
+    this._ym = e => {
+      const hp = document.querySelector('.hprev'); if (hp) { const nx = e.clientX + 32 > window.innerWidth - 330 ? e.clientX - 332 : e.clientX + 32; hp.style.transform = 'translate(' + nx + 'px,' + Math.max(16, Math.min(e.clientY - 190, window.innerHeight - 396)) + 'px)'; }
+      const r = document.querySelector('.yrow'); if (!r) return;
+      const max = r.scrollWidth - r.clientWidth; if (max <= 0) return;
+      this._yt = Math.min(1, Math.max(0, (e.clientX - 80) / (window.innerWidth - 160))) * max;
+      if (this._yr) return;
+      const step = () => {
+        const rr = document.querySelector('.yrow'); if (!rr) { this._yr = 0; return; }
+        if (rr !== this._yel) { this._yel = rr; this._yp = rr.scrollLeft; }
+        this._yp += (this._yt - this._yp) * 0.08; rr.scrollLeft = this._yp;
+        if (Math.abs(this._yt - this._yp) < 0.5) { this._yr = 0; return; }
+        this._yr = requestAnimationFrame(step);
+      };
+      this._yr = requestAnimationFrame(step);
+    };
+    document.addEventListener('mousemove', this._ym, { passive: true });
+    this._initCursor();
+    this._t = setTimeout(() => { const s = this.state || {}; if ((s.stage || 'intro') === 'intro') this.setState({ stage: 'hero' }); }, 4800);
+    // Inclinación que se endereza: cada panel se inclina 48px al entrar por la derecha y queda recto al llegar a la posición de lectura.
+    this._wh = e => {
+      const hs = document.querySelector('.hscroll'); const st = this.state || {};
+      if (!hs || hs.offsetParent === null || st.search || (st.open !== undefined && st.open !== null)) return;
+      const tl = e.target && e.target.closest && e.target.closest('.tlist');
+      const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (tl && tl.scrollWidth > tl.clientWidth + 2) {
+        const atStart = tl.scrollLeft <= 0 && d < 0, atEnd = tl.scrollLeft + tl.clientWidth >= tl.scrollWidth - 1 && d > 0;
+        if (!atStart && !atEnd) { tl.scrollLeft += d; return; }
+      }
+      cancelAnimationFrame(this._sa);
+      hs.scrollLeft += d;
+    };
+    document.addEventListener('wheel', this._wh, { passive: true });
+    const tick = () => {
+      try {
+        const hs = document.querySelector('.hscroll');
+        if (hs) {
+          const hl = hs.getBoundingClientRect().left, W = hs.clientWidth || 1;
+          hs.querySelectorAll('.pnl').forEach(el => {
+            const t = Math.max(0, Math.min(1, ((el.getBoundingClientRect().left - hl) - W * 0.04) / (W * 0.46)));
+            const k = Math.round(48 * t * 2) / 2;
+            if (el._k !== k) { el._k = k; el.style.clipPath = 'polygon(' + k + 'px 0,100% 0,calc(100% - ' + k + 'px) 100%,0 100%)'; }
+          });
+        }
+      } catch (e) {}
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { document.removeEventListener('mousemove', this._ym); cancelAnimationFrame(this._yr); this._killCursor(); document.removeEventListener('wheel', this._wh); clearTimeout(this._t); cancelAnimationFrame(this._raf); cancelAnimationFrame(this._sa); }
+  _goto(idx) {
+    const hs = document.querySelector('.hscroll'); if (!hs) return;
+    const el = hs.querySelectorAll('.pnl')[idx]; if (!el) return;
+    const from = hs.scrollLeft, to = Math.max(0, el.offsetLeft), d = to - from, t0 = performance.now(), dur = Math.min(1100, 450 + Math.abs(d) / 3);
+    cancelAnimationFrame(this._sa);
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; hs.scrollLeft = from + d * e; if (k < 1) this._sa = requestAnimationFrame(step); };
+    this._sa = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const stage = s.stage || 'intro', lang = s.lang || 'es';
+    const hover = s.hover === undefined ? null : s.hover;
+    const cat = s.cat === undefined ? null : s.cat;
+    const year = s.year || null; const tag = s.tag || null;
+    const open = s.open === undefined ? null : s.open;
+    const search = !!s.search;
+    const q = s.q || '';
+    const EN = lang === 'en';
+    const T = EN ? {
+      temas: 'Topics', anos: 'Years', buscar: 'Search', demo: 'Preview', sub: 'Writings by Leonel Fernández',
+      sub2: 'President of Funglode and former President of the Dominican Republic', explore: 'Explore the columns',
+      discover: 'Discover', cardsTitle: 'Explore the columns by topic', yearsTitle: 'Explore the columns by year', allT: 'All tags', tags: 'Tags', close: 'Close', skip: 'Skip', ph: 'Search by title or word…', all: 'All topics', allY: 'All years',
+      entry: '[Column summary]', body: '[The full text of the column is published here, from the Funglode archive. Titles stay in Spanish in this preview.]',
+      read: 'Read on Listín Diario', orig: 'Originally published in Listín Diario', topic: 'Topic', col: 'column', cols: 'columns', allcols: 'All columns', inDemo: 'in this preview', exit: 'Exit topic', slide: 'Scroll to read', readcol: 'Read the column', p1: 'Sample text. The first two paragraphs of the column go here, taken from the Funglode archive, so readers can place the topic before opening the full piece.', p2: 'Second sample paragraph. Once the real archive is connected, each column loads its own text and the reader can continue on the full page or on Listín Diario.'
+    } : {
+      temas: 'Temas', anos: 'Años', buscar: 'Buscar', demo: 'Demostración', sub: 'Escritos de Leonel Fernández',
+      sub2: 'Presidente de Funglode y expresidente de la República Dominicana', explore: 'Explorar las columnas',
+      discover: 'Descubrir', cardsTitle: 'Explora las columnas por tema', yearsTitle: 'Explora las columnas por año', allT: 'Todas las etiquetas', tags: 'Etiquetas', close: 'Cerrar', skip: 'Saltar', ph: 'Buscar por título o palabra…', all: 'Todos los temas', allY: 'Todos los años',
+      entry: '[Entradilla de la columna]', body: '[El texto completo de la columna se publica aquí, desde el archivo de Funglode.]',
+      read: 'Leer en Listín Diario', orig: 'Publicada originalmente en Listín Diario', topic: 'Tema', col: 'columna', cols: 'columnas', allcols: 'Todas las columnas', inDemo: 'en esta demostración', exit: 'Salir del tema', slide: 'Desliza para leer', readcol: 'Leer la columna', p1: 'Texto de muestra. Aquí van los dos primeros párrafos de la columna, tomados del archivo de Funglode, para que el lector ubique el tema antes de abrirla completa.', p2: 'Segundo párrafo de muestra. Cuando se conecte el archivo real, el texto de cada columna se cargará solo y el lector podrá seguir en la página completa o en Listín Diario.'
+    };
+    const C = [
+      { n: EN ? 'Global economy' : 'Economía global', d: EN ? 'Crises, debt and growth: the world economy and the Dominican one.' : 'Crisis, deuda y crecimiento: la economía mundial y la dominicana.', bg: '#024693', fg: '#ffffff' },
+      { n: EN ? 'Geopolitics' : 'Geopolítica', d: EN ? 'The United States, Latin America and the new world order.' : 'Estados Unidos, América Latina y el nuevo orden mundial.', bg: '#D6AE00', fg: '#012f63' },
+      { n: EN ? 'Democracy and parties' : 'Democracia y partidos', d: EN ? 'Elections, electoral bodies and the political parties.' : 'Elecciones, órganos electorales y partidos políticos.', bg: '#f4f1ea', fg: '#012f63' },
+      { n: EN ? 'Education and knowledge' : 'Educación y conocimiento', d: EN ? 'Reading, schooling and how a country learns.' : 'Lectura, escuela y cómo aprende un país.', bg: '#5d8fd1', fg: '#012f63' },
+      { n: EN ? 'History and memory' : 'Historia y memoria', d: EN ? 'Figures and episodes that shaped the nation.' : 'Figuras y episodios que han marcado la nación.', bg: '#2a62a8', fg: '#ffffff' },
+      { n: EN ? 'Society and security' : 'Sociedad y seguridad', d: EN ? 'Youth, borders, drugs and public health.' : 'Juventud, frontera, drogas y salud pública.', bg: '#0f3d73', fg: '#ffffff' }
+    ];
+    const MES = EN ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const B = 'https://listindiario.com/';
+    const raw = [
+      ['21.09.2026',1,'El Foro de Nueva York sobre América Latina y El Caribe','puntos-de-vista/20260921/foro-nueva-york-sobre-america-latina-caribe_922957.html'],
+      ['29.06.2026',0,'La deuda pública: el legado irresponsable del PRM','puntos-de-vista/20260629/deuda-publica-legado-irresponsable-prm_911649.html'],
+      ['15.06.2026',0,'¿Un proyecto anticrisis?','puntos-de-vista/20260615/proyecto-anticrisis_909753.html'],
+      ['02.12.2025',2,'El pueblo en marcha','puntos-de-vista/20251202/pueblo-marcha_884499.html'],
+      ['12.06.2023',0,'Economía y reelección','https://funglode.org/observatorio-global-economia-y-reeleccion/'],
+      ['17.04.2023',0,'La incertidumbre sobre la economía mundial','https://funglode.org/observatorio-global-la-incertidumbre-sobre-la-economia-mundial/'],
+      ['28.11.2022',1,'La República Dominicana bajo ataque','https://funglode.org/observatorio-global-la-republica-dominicana-bajo-ataque/'],
+      ['11.04.2022',0,'La tasa cero: un proyecto desacertado','la-republica/2022/04/11/716722/la-tasa-cero-un-proyecto-desacertado'],
+      ['14.02.2022',0,'Crecimiento económico, rebote estadístico y manipulación','la-republica/2022/02/14/708924/crecimiento-economico-rebote-estadistico-y-manipulacion'],
+      ['13.09.2021',3,'La falta de comprensión de lectura: ¿Una crisis del conocimiento?','la-republica/2021/09/13/687870/la-falta-de-comprension-de-lectura-una-crisis-del-conocimiento'],
+      ['23.08.2021',1,'20 años después: El fracaso de Estados Unidos en Afganistán','la-republica/2021/08/23/685017/20-anos-despues-el-fracaso-de-estados-unidos-en-afganistan'],
+      ['05.07.2021',5,'La tercera dosis y la voz de la ciencia','https://funglode.org/la-tercera-dosis-y-la-voz-de-la-ciencia/'],
+      ['21.06.2021',5,'El Masacre no tiene que pasarse a pie','la-republica/2021/06/21/675848/el-masacre-no-tiene-que-pasarse-a-pie'],
+      ['07.06.2021',4,'Si Trujillo resucitase','la-republica/2021/06/07/673776/si-trujillo-resucitase'],
+      ['29.03.2021',2,'La Fuerza del Pueblo: Una alternativa democrática','la-republica/2021/03/29/663380/la-fuerza-del-pueblo-una-alternativa-democratica'],
+      ['15.03.2021',0,'La peste del virus económico','la-republica/2021/03/15/661181/la-peste-del-virus-economico'],
+      ['08.02.2021',2,'La JCE: Consolidar la democracia y fortalecer los partidos','la-republica/2021/02/08/656011/la-jce-consolidar-la-democracia-y-fortalecer-los-partidos'],
+      ['25.01.2021',1,'La agenda de Biden','la-republica/2021/01/25/653945/la-agenda-de-biden'],
+      ['11.01.2021',1,'El legado de Trump','la-republica/2021/01/11/651840/el-legado-de-trump'],
+      ['02.11.2020',1,'Elecciones en Estados Unidos','la-republica/2020/11/02/642161/elecciones-en-estados-unidos'],
+      ['19.10.2020',4,'Cinco leyendas se despiden','la-republica/2020/10/19/640008/cinco-leyendas-se-despiden'],
+      ['28.09.2020',2,'El PLD: causas de una derrota','la-republica/2020/09/28/636930/el-pld-causas-de-una-derrota'],
+      ['24.08.2020',4,'Mi amigo Jimmy','la-republica/2020/08/24/632121/mi-amigo-jimmy'],
+      ['18.05.2020',5,'El dilema de la reapertura','la-republica/2020/05/18/617945/el-dilema-de-la-reapertura'],
+      ['16.12.2019',3,'Las lecciones de la prueba PISA','la-republica/2019/12/16/595960/las-lecciones-de-la-prueba-pisa'],
+      ['02.12.2019',2,'La Junta Central Electoral y el voto automatizado','la-republica/2019/12/02/594064/la-junta-central-electoral-y-el-voto-automatizado'],
+      ['23.09.2019',1,'David contra Goliat: Un combate que trasciende los tiempos','la-republica/2019/09/23/583746/david-contra-goliat-un-combate-que-trasciende-los-tiempos'],
+      ['25.02.2019',5,'Juventud dominicana: una generación con grandes desafíos','la-republica/2019/02/25/555017/juventud-dominicana-una-generacion-con-grandes-desafios'],
+      ['11.02.2019',5,'La cocaína: en su punto más alto de producción','la-republica/2019/02/11/553044/la-cocaina-en-su-punto-mas-alto-de-produccion'],
+      ['08.10.2018',0,'La crisis financiera global: una década después','la-republica/2018/10/08/536494/la-crisis-financiera-global-una-decada-despues']
+    ];
+    const FULL = {"21.06.2021": {"img": "https://funglode.org/wp-content/uploads/2021/06/RioMasacre.jpg", "src": "https://funglode.org/el-masacre-no-tiene-que-pasarse-a-pie/", "paras": ["Con motivo de la construcción de un canal en la zona de Ouanaminthe, en Haití, que derivaría el curso de las aguas del río Masacre o Dajabón, que nace en Loma de Cabrera, República Dominicana, se ha generado una disputa diplomática entre las dos naciones que comparten la isla de La Hispaniola.", "Pretender derivar el agua del río Masacre mediante un dique para de esa manera abastecer el canal en construcción, podría impactar en forma negativa el caudal de dicho río, así como producir inundaciones tanto en el pueblo de Dajabón, como en varias comunidades haitianas, causando un grave problema de carácter medioambiental.", "Previendo precisamente que pudieran presentarse desavenencias en la relación transfronteriza entre Haití y la República Dominicana, se suscribió en el año 1929, el Tratado de Paz, Amistad y Arbitraje entre ambas naciones.", "De conformidad con el artículo 10 de dicho tratado, se afirma que las partes contratantes se comprometen a no hacer ni consentir ninguna obra susceptible de mudar la corriente de los ríos que nacen en el territorio de un Estado y corren por el territorio del otro.", "El segundo párrafo de dicho artículo dispone que lo anterior “no se podrá interpretar en el sentido de privar a ninguno de los dos Estados del derecho de usar, de una manera justa y equitativa, dentro de los límites de sus territorios respectivos dichos ríos y otros cursos de agua.”", "Según ese texto convencional, no es procedente, de entrada, que el Estado haitiano autorice la construcción de un canal o dique que tenga como objeto el desvío en el curso de las aguas del río Masacre.", "Sin embargo, como hemos podido observar, al leerse el segundo párrafo del referido artículo 10, se crea la sensación de que está en contradicción con la prohibición señalada anteriormente.", "## Principios internacionales", "Pero no es así, ya que, en realidad, lo que hace dicho párrafo es, primero, consignar un principio de derecho internacional de las aguas, que es el de uso justo y equitativo; y, segundo, el de fijar los límites y condiciones en que podría ejercerse ese derecho.", "Conforme a la jurisprudencia de los tribunales internacionales, el principio de uso justo y equitativo requiere que las partes involucradas manifiesten su voluntad de tomar todas las medidas necesarias a los fines de anticipar los daños que pudieran causarse.", "Por tanto, exige tomar en cuenta factores demográficos, geográficos, hidrográficos, ecológicos y los efectos del uso del curso de agua por un Estado en el territorio de otro.", "Si el Estado haitiano no ha realizado ninguna acción que manifieste que ha tomado en cuenta los factores arriba señalados, no puede proceder a la ejecución de la construcción del canal.", "A ese principio de uso justo y equitativo, se le añade otro, el cual ha sido objeto de los casos más relevantes en la materia, decididos por la Corte Internacional de Justicia de la Haya, así como por otros tribunales arbitrales.", "Se trata del principio de obligación de prevenir y no causar daños transfronterizos. Eso se aclara, en su primer aspecto, en la necesidad de protección de la integridad territorial del otro Estado, con lo cual la obra a realizarse no puede violar la soberanía del Estado limítrofe o vecino.", "El segundo aspecto del principio de obligación de prevenir y no causar daños implica la evaluación del impacto ambiental de la obra propuesta.", "En ese sentido, si efectivamente existe el riesgo de producirse un daño a los recursos naturales, a la biodiversidad, a la flora y la fauna, en fin, al ecosistema, debe suspenderse la realización de la obra, para de esa manera el Estado no comprometer su responsabilidad internacional.", "Entre los diversos casos conocidos por los tribunales internacionales, se puede resaltar el del conflicto suscitado entre Nicaragua y Costa Rica, con relación a ciertas obras a ser construidas por ambos Estados en torno al río San Juan, compartido por las dos naciones.", "El alegato suscrito por las dos partes en disputa fue el de que las obras a ser ejecutadas por ambos países provocarían un daño ambiental en el territorio del otro. Ante esa situación, la decisión jurisprudencial consistió en establecer la obligación, antes de iniciar dichas obras, de realizar una evaluación de impacto medioambiental.", "En caso de que esas evaluaciones confirmasen algún riesgo de daño ambiental transfronterizo, las partes, entonces, tendrían la obligación de realizar negociaciones y consultas previas entre sí, orientadas a adoptar las medidas preventivas y de mitigación del riesgo.", "En el caso de Haití y la República Dominicana, conforme a esa jurisprudencia, el Estado haitiano estaría obligado a la realización previa de una evaluación de impacto medioambiental para determinar los potenciales riesgos que pudiese causar con la construcción de un canal, a la integridad del territorio dominicano.", "## ¿Qué hacer?", "El Tratado de Paz, Amistad y Arbitraje entre la República Dominicana y Haití prevé que, en caso de diferencias entre las partes, que no haya sido posible superarse por vía diplomática, podría dar lugar al apoderamiento de un tribunal arbitral.", "Por consiguiente, antes de iniciar cualquier procedimiento contencioso, las partes pueden recurrir a mecanismos de negociación, conciliación o mediación. Es lo que se ha intentado, hasta ahora, a través de los encuentros, primero, entre autoridades locales de la zona; y luego, de manera más formal, por medio de la convocatoria de la Comisión Mixta Bilateral.", "Esta última ha establecido una Mesa Técnica de diálogo que procura resolver el diferendo en cuestión. Hasta ahora, sin embargo, dicho mecanismo de negociación no ha avanzado con la celeridad necesaria en la búsqueda de una fórmula que permita poner fin, de manera satisfactoria, a la controversia suscitada.", "Ante esa realidad, al margen de un proceso arbitral, que resulta largo, costoso y probablemente ineficaz, República Dominicana dispone, no obstante, de otros mecanismos.", "Uno de estos podría ser el de la mediación o diplomacia preventiva por parte de las Naciones Unidas, en cuyo caso, el secretario general brinda sus buenos oficios a las partes y apodera una misión diplomática o al Departamento de Asuntos Políticos y Consolidación de la Paz, como estructura de apoyo principal para esos esfuerzos.", "De igual manera, podría recurrirse ante la Organización de Estados Americanos (OEA), para que pueda dirimir la controversia por cualesquiera de los métodos establecidos en el Pacto de Bogotá, o a la mediación de cualquier país o conjunto de países de la región, o incluso de hasta una personalidad eminente, en caso de estancamiento de los esfuerzos binacionales.", "Sea cual fuere el método a emplearse, el Estado haitiano, no habiendo cumplido con ninguno de los principios del Derecho Internacional Público, ni con el tratado de 1929 ni el régimen internacional de las aguas debe, como medida previa a cualquier diálogo ulterior, suspender, inmediatamente, la construcción del susodicho canal. Y punto.", "Al fin y al cabo, el Masacre no tiene que pasarse a pie."]}, "05.07.2021": {"img": "https://funglode.org/wp-content/uploads/2021/07/la-tercera-dosis-y-la-voz-de-la-ciencia.jpeg", "src": "https://funglode.org/la-tercera-dosis-y-la-voz-de-la-ciencia/", "paras": ["El anuncio hecho por autoridades del gobierno de que se requeriría una tercera dosis de vacunación para frenar la propagación del virus del Covid-19 en el país, causó sorpresa, asombro y desconcierto.", "Se entendía que íbamos por buen camino en el proceso de vacunación nacional. Bajo el liderazgo del gobierno y la participación de diversos sectores de la vida nacional, se consideraba como un hecho que para fines de este año alcanzaríamos la meta trazada de suministrar dos dosis del fármaco a cerca de 8 millones de personas.", "Pero, de repente, en forma inesperada, ocurrió lo inimaginable. Dos dosis de suministro de vacunas ya no serían suficientes. Ahora se requeriría una tercera. La pregunta que tendríamos que hacernos es, ¿por qué razón? ¿A qué se debe que tengamos que recibir una tercera dosis en el plazo de un mes, utilizando, además, otro tipo de vacuna diferente a las aplicadas con anterioridad?", "Hasta ahora, el principal argumento que se ha esgrimido es que serviría para reforzar la inmunidad de nuestros ciudadanos ante la eventualidad del surgimiento de nuevas variantes causadas por las continuas mutaciones que experimenta el coronavirus.", "Frente a eso, habría que hacerse otras preguntas. ¿Cómo se sabe que suministrando una tercera dosis de vacuna se puede enfrentar, de manera eficaz, las nuevas variantes del coronavirus? ¿Qué caso específico se conoce, de los países donde esas variantes han hecho aparición, que una nueva dosis de vacuna inmuniza a la población? Si fuera así, ¿cómo se explica, entonces que, en el Reino Unido, en la India, en Sudáfrica o en Brasil, donde las variantes ocasionadas por las continuas mutaciones del coronavirus han causado verdaderos estragos, no se hayan aplicado una tercera, cuarta o hasta quinta dosis?", "Simplemente, porque hasta ahora, no han concluido los estudios científicos de laboratorios que evidencien, de manera irrefutable, que el suministro de nuevas dosis de la inoculación resulte ser la necesaria, segura y efectiva solución a la pandemia.", "En la actualidad, en el Reino Unido, un grupo de expertos, identificado como Comité Conjunto sobre Vacunación e Inmunización, realiza estudios a los fines de disponer de la data o información necesaria sobre si la eficacia de la vacunación disminuye luego de seis meses.", "Las empresas farmacéuticas Pfizer y AstraZeneca en estos momentos realizan también estudios e investigaciones para determinar si frente a las variantes se necesitaría una segunda generación de vacunas, adaptada a la nueva realidad de evolución del virus.", "Al no haber nada concluyente aún, ninguna de estas instituciones se ha atrevido a hacer recomendaciones inoportunas que, por el contrario, podrían poner en riesgo la salud de los propios ciudadanos que desean proteger.", "En la República Dominicana originalmente se contrató la adquisición de 10 millones de unidades de vacunas, en octubre del 2020, con el laboratorio AstraZeneca. Sin embargo, al igual que ha ocurrido con otros países, especialmente en Europa, dicha entidad no logró cumplir a tiempo con nuestro país.", "Tanto es así, que ocho meses después del referido contrato, solo hemos recibido 470 mil dosis.", "Pero, además, el gobierno dominicano contrató la adquisición de 9.9 millones de unidades con Pfizer-BioNTech, de las cuales también, hasta ahora, solo han llegado unas 436 mil.", "Si bien es cierto que a nivel global se habló de la creación de un mecanismo multilateral de cooperación y distribución de vacunas, bajo los auspicios de la Organización Mundial de la Salud (OMS), conocido como COVAX, lo cierto es que, en la práctica, dicho programa no pudiera catalogarse precisamente como de exitoso. De un total de 436 mil vacunas que hemos debido recibir por esa vía, hasta la fecha, apenas hemos recibido en dos envíos, 275 mil unidades.", "En síntesis, si la República Dominicana hubiese dependido únicamente de estas tres vías previamente enunciadas de suministro de las vacunas, ocho meses después del inicio de su distribución a nivel global, solo habría podido disponer de 1 millón 181 mil, todo lo cual habría sido absolutamente insuficiente para atender las demandas de nuestra población.", "Por esa razón, el gobierno se vio compelido a la búsqueda de la única solución que resultó posible en medio de aquellas difíciles circunstancias: la Sinovac de China.", "En virtud del contrato suscrito con esa nación asiática, la República Dominicana debe recibir 15.8 millones de unidades de vacunas. Hasta el momento, con gran diligencia y eficacia de la farmacéutica china, nuestro país ha recibido 10.7 millones, con lo cual solo le resta cinco millones de unidades.", "Como resultado de la ejecución del Plan Nacional de Vacunación, hasta el momento cinco millones de personas han recibido la primera dosis del compuesto químico; y 2.9 millones con ambas dosis. En otras palabras, 7.9 millones de dosis han sido inyectadas en nuestra población.", "Si la meta fuese la de vacunar a la totalidad de nuestra población, es decir, ancianos, adultos, adolescentes y niños, esto alcanzaría a 11 millones de habitantes. Si se inyectasen dos dosis, esto significaría el uso de 22 millones de unidades.", "Sin embargo, resulta extraño que, sin haberse decidido la necesidad de una tercera dosis, ya el gobierno dominicano había ordenado la adquisición de 37 millones de unidades. ¿Qué se pensaba hacer con los 15 millones de unidades restantes? ¿Se excedió el gobierno en la adquisición del número de vacunas requeridas?", "Aun en el caso de que hubiese una tercera dosis para toda la población, sobrarían unos cuatro millones del fármaco. ¿Qué se pretendía hacer con eso?", "No resulta claro. Pero menos claro aún resulta la insistencia del gobierno en acelerar la aplicación de una tercera dosis, en un periodo tan corto, de tan solo un mes, luego de la inoculación inicial, cuando, a nivel internacional, apenas se están iniciando los ensayos clínicos sobre la duración de la inmunidad, la necesidad de aplicar refuerzos y la posibilidad del intercambio de vacunas.", "Al referirse sobre el particular, la OMS y la OPS han afirmado de manera categórica que: “A la fecha no existe evidencia científica sobre si es necesario aplicar una o varias dosis de refuerzo de estas vacunas después de finalizar la pauta vigente de dos dosis para cada una y el tiempo en el que deban aplicarse; sin embargo, hay investigaciones en curso que se continúan monitoreando.”", "Ninguna de las dos organizaciones internacionales de la salud niega la posibilidad de que en el futuro resulte necesaria la aplicación de una tercera dosis. Eso es posible, no se está negando. Lo que están tratando de hacer comprender es que proceder en lo inmediato a una tercera dosis de vacunación resulta inoportuno, arriesgado y extemporáneo.", "Nos parece atinado acoger ese llamado a la prudencia, a no adelantarnos a los acontecimientos, sino de esperar los resultados de investigaciones en curso para, de esa manera, tener la certeza de la viabilidad y seguridad del plan posible, ya sea de una segunda generación de vacunas, o de la aplicación de una tercera dosis.", "Pero para esto, el gobierno debe prestar mayor atención a los resultados de la ciencia."]}, "28.11.2022": {"img": "https://funglode.org/wp-content/uploads/2022/11/la-Republica-Dominicana-bajo-ataque-1024x576.png", "src": "https://funglode.org/observatorio-global-la-republica-dominicana-bajo-ataque/", "paras": ["Primero fue la visita de la Subsecretaria de Estado para la Seguridad Ciudadana, Democracia y Derechos Humanos, Uzra Zeya.", "De conformidad con una nota informativa del Departamento de Estado, la agenda de la funcionaria norteamericana consistiría en enfatizar el compromiso estratégico de Estados Unidos de promover los derechos humanos, contrarrestar la corrupción, reconocer los derechos laborales, combatir la trata de personas, resolver la situación de las personas apátridas y prestar servicios a todas las personas vulnerables, incluidos los haitianos.", "Luego, fueron las declaraciones del Alto Comisionado de las Naciones Unidas para los Refugiados, Filippo Grandi, quien instó a no devolver a los haitianos a su país, debido a la crisis humanitaria y de inseguridad extrema que actualmente afecta a esa nación caribeña.", "Con posterioridad, le correspondió el turno al Alto Comisionado de Naciones Unidas para los Derechos Humanos, Volker Turk, quien en más de una ocasión ha insistido ante las autoridades dominicanas para que cesen lo que él denomina como “devoluciones forzosas” de haitianos.", "Al mismo tiempo, en un comunicado de la embajada de Estados Unidos en el país se alertaba que en los últimos meses viajeros a la República Dominicana habían sido sometidos a retrasos o detenciones en los puertos de entrada por funcionarios de migración, basados en el color de su piel.", "Finalmente, coincidiendo con todo lo anterior, la Oficina de Aduanas y Protección Fronteriza de Estados Unidos, emitió una orden para impedir que los embarques de azúcar de Central Romana puedan ingresar a ese país.", "Se alega que los trabajadores de esa empresa, en su mayoría haitianos, son sometidos a trabajos forzosos, en contra de las disposiciones de la Organización Internacional del Trabajo.", "Frente a esa andanada de ataques que procura convertir a la República Dominicana en centro de refugio de ciudadanos haitianos, el rechazo ha sido unánime. Además del Estado dominicano, se han manifestado las diversas organizaciones cívicas, los partidos políticos, las iglesias, los empresarios, los principales medios de comunicación y la población en sentido general.", "El rechazo ha conducido a la indignación, a la ofensa colectiva, a la vulneración del sentimiento patriótico y a la ira popular, por la creencia generalizada de que todavía, en pleno siglo XXI, pueda existir el propósito deliberado de pretender degradarnos como colonia o patio trasero de una potencia mundial.", "Se ha visto, en el papel de Estados Unidos y de Naciones Unidas, una injerencia que vulnera la independencia, la soberanía y la autodeterminación del pueblo dominicano, lo cual ha motivado la unidad, como hacía tiempo no se había visto, de toda nuestra sociedad, en la defensa de nuestra identidad como nación.", "Frente a lo acontecido, hay varias preguntas que formular.", "¿Por qué frente a la situación de Estado colapsado en que actualmente se encuentra Haití, se plantea un tema de apatridia, de racismo y xenofobia por parte de los dominicanos, que ya había tenido lugar con anterioridad?", "¿Por qué razón Estados Unidos y la ONU acusan a la República Dominicana de “devolución forzosa” de haitianos (en el nuevo lenguaje de distorsión de la realidad), cuando lo único que hace el Estado dominicano es ejercer su derecho legítimo de deportación de cualquier ciudadano extranjero ilegal en territorio nacional?", "¿Por qué se nos quiere obligar a ser un centro de refugiados de ciudadanos haitianos, cuando eso debe ser una expresión de voluntad y una decisión soberana de nuestro Estado nacional? ¿Por qué, si no deseamos asumir esa condición, se desata una campaña injusta de ataques y de amenazas contra nuestro país?", "¿Por qué se puede considerar que la actual inestabilidad política crónica y vacío de poder que existe en Haití luego del asesinato del presidente Jovenel Moïse, puede encontrar solución en la República Dominicana?", "No obstante, en medio del enigma y del misterio que resulta todo cuanto hasta ahora ha sucedido, se abre a la luz una posible explicación que aclara el verdadero objetivo estratégico de lo que se procura, al pretender convertirnos en campamento de refugio de ciudadanos haitianos.", "De conformidad con un reportaje de NBC News, el Consejo Nacional de Seguridad de Estados Unidos, los departamentos de Seguridad Interna (Homeland Security), de Defensa y de Estado, preocupados por el incremento de la migración ilegal hacia Estados Unidos, se reunieron a mediados de este año para identificar un tercer país hacia el cual pudieran desviar o ubicar a los que aspiraban ingresar a territorio norteamericano.", "Ha habido mucha preocupación durante la actual administración del presidente Joe Biden sobre el fenómeno migratorio, debido al incremento histórico que ha habido en los últimos dos años. Con motivo de la pandemia del Covid-19, bajo la configuración legal de lo que se identificó como Título 42, se establecieron, a los extranjeros, restricciones de entrada al territorio estadounidense. Eso permitía deportar a los indocumentados o ilegales sin tener que procesar cada caso de manera individual, como es la norma en Estados Unidos.", "Luego de la pandemia, al dejarse sin efecto esa disposición legal, ya tenía que admitirse al migrante ilegal hasta tanto la justicia resolviese sobre el caso específico, con lo cual se hacía imposible la deportación masiva e inmediata de extranjeros en condición irregular en suelo norteamericano.", "Ante esa nueva realidad es que se produce el encuentro de los altos mandos de seguridad del gobierno del presidente Biden, buscando una solución a la potencial crisis migratoria que se podía presentar en los Estados Unidos.", "Es entonces cuando se encuentra como solución la posibilidad de enviar a los migrantes deportados a Guantánamo, en Cuba, o a un tercer país, que no estaba definido cuál sería en la declaración que ofrecieron funcionarios gubernamentales a la cadena de televisión NBC News.", "Ahora, sin embargo, podemos inferir que ese tercer país no mencionado es la República Dominicana. Su conveniencia estratégica o geopolítica consiste en que, al compartir territorio con Haití en la isla de La Hispaniola, se convierte en el lugar ideal para servir como campamento de refugio.", "De esa manera, Estados Unidos puede evitar que miles de haitianos penetren su territorio, como ocurrió en septiembre del año pasado, cuando intentando cruzar el Río Grande, fueron repelidos, como en tiempos de la esclavitud, con la montura del caballo y el castigo del látigo.", "Si esta fuese la intención, no es justo que se nos quiera obligar a asumir una carga que no estamos en capacidad de realizar, luego de una campaña de descrédito a nuestra reputación como nación y unas amenazas de sanciones para doblegarnos como pueblo."]}, "17.04.2023": {"img": "https://funglode.org/wp-content/uploads/2023/04/Observatorio-Global-.jpg", "src": "https://funglode.org/observatorio-global-la-incertidumbre-sobre-la-economia-mundial/", "paras": ["En su más reciente informe, Perspectivas de la Economía Mundial, el Fondo Monetario Internacional advirtió que en estos momentos la economía mundial se enfrenta a tres riesgos fundamentales: a una desaceleración dolorosa del crecimiento; a serias preocupaciones sobre el sistema bancario mundial; y a temores de que el aumento de las tasas de interés podría reducir los préstamos bancarios.", "Para el organismo crediticio internacional, “la niebla en torno a las perspectivas económicas mundiales se ha tornado más espesa” y, por consiguiente, un aterrizaje forzoso, que implicaría una situación de recesión para la economía mundial, constituye en la actualidad un riesgo mayor. Por supuesto, ese es el pronóstico más sombrío sobre la economía mundial que se haya proyectado desde cuando se consideró que la política de emisión monetaria asumida por los bancos centrales como reacción a la severa contracción causada por la pandemia del Covid-19, conduciría a un inalterable proceso de reactivación.", "Desafortunadamente, no resultó así. Ese proceso de emisión monetaria provocó una situación inesperada de inflación, que en principio se consideró que sería de corta duración. Pero, al irse prolongando en el tiempo y convertirse en la de más alto nivel de los últimos 40 años, obligó a la aplicación de medidas restrictivas, mediante el aumento de las tasas de interés.", "Ahora resulta que ese aumento de las tasas de interés ha generado otro daño no previsto: el de una presión sobre el sistema financiero, hasta el extremo de haber causado ya la quiebra de dos bancos en Estados Unidos, el Silicon Valley Bank y el Signature, así como el rescate del Credit Suisse en Europa por parte de UBS.", "Para el FMI, aunque la turbulencia sobre el sistema financiero por el momento ha cesado, el riesgo aún persiste. No en los términos de la crisis financiera del 2008, que fue la más aguda y profunda desde la Gran Depresión de los años treinta del siglo pasado, sino en el sentido de que las quiebras bancarias no suelen ser episodios aislados, sino acontecimientos en cadena, aunque tarden en producirse.", "Al igual que ocurre con la economía mundial, respecto de la cual el FMI ha hecho para su pronóstico de crecimiento en el 2023, una reducción a 2,8 por ciento, en el caso de la República Dominicana, también el crecimiento económico nacional se estimó hacia la baja en 4.25 por ciento.", "Pero si se toma en consideración que después del Banco Central haber anunciado un crecimiento espectacular de 4.7 por ciento en abril de 2021, ahora resulta que en enero y febrero de este año, el crecimiento acumulado ha sido de tan solo 1.1 por ciento, sería lógico concluir, entonces, que se ha producido un colapso en la economía dominicana.", "Esos datos de crecimiento durante los dos primeros meses de este año se encuentran muy por debajo de lo alcanzado en enero y febrero del 2022, que fue de 6.0 por ciento, lo que indica una disminución de 4.9 puntos porcentuales.", "Los sectores económicos que se han visto más afectados por la caída en el crecimiento han sido correspondientes al área doméstica, como son, construcción, -11.5 por ciento; comercio, -0.7 por ciento; y minas y canteras, con -2.8 por ciento.", "Todo eso equivale a decir que, desde inicios de este año, la construcción ha estado literalmente paralizada. En términos generales, no hay nuevas construcciones de apartamentos, ni de oficinas, ni de establecimientos comerciales.", "## ¿La razón de esa inactividad de la economía dominicana?", "Fundamentalmente, el alza de las tasas de interés. Estas han subido de manera tan alarmante para los que necesitan del acceso al crédito para iniciar nuevos proyectos, que se han visto impedidos de realizar sus iniciativas.", "Pero, de igual manera para los adquirientes de viviendas, el alza de los precios, movido por las tasas de interés, coloca fuera de sus alcances lo que en otros tiempos se había convertido en una industria próspera por las facilidades crediticias que ofrecía.", "Al igual que ocurre en el ámbito de la economía mundial, en República Dominicana, al intentar controlar la inflación con aumento en las tasas de interés, se ha frenado el crecimiento económico.", "Pero la inflación ha sido un fenómeno tan persistente que aun aplicándose la política monetaria restrictiva correspondiente no logra reducirse lo suficiente, alcanzando un 5.9 por ciento interanual en marzo de 2023.", "En los últimos dos años y medio, la inflación ha rondado el 24 por ciento, lo cual es preocupante, y actualmente la subyacente, que excluye elementos volátiles y coyunturales, se sitúa en un 6.16 por ciento, ambas cifras muy por encima del 4 por ciento de la meta del Banco Central.", "Pero si las proyecciones de corto plazo del FMI de un aterrizaje forzoso de la economía mundial conducen a una recesión, las tendencias de largo plazo del Banco Mundial son de que por debajo de la superficie se está creando una turbulencia.", "En efecto, de conformidad con el reciente libro publicado por el organismo mundial, bajo la dirección de los destacados economistas, M. Ayhan Kose y Franziska Ohnsorge, titulado, Falling Long-Term Growth Prospects (Caída a Largo Plazo del Potencial de Crecimiento), una desaceleración estructural del crecimiento está teniendo lugar en el marco de la economía mundial.", "Eso, por supuesto, es lo más grave que se haya podido sostener. Ya no sólo es que en el corto plazo el panorama es de amenaza recesiva, sino que hacia el futuro el pronóstico es de estancamiento económico.", "De acuerdo con el estudio, conforme a las tendencias actuales, la tasa potencial de crecimiento, que es la máxima a la que una economía podría expandirse sin generar inflación, tendrá la más grande caída en 30 años, en lo que resta de esta década.", "Se trata, pues, de una década perdida para la economía mundial, debido a que las fuerzas que contribuyeron a promover el crecimiento y la prosperidad desde los años 90, se han debilitado.", "Los niveles de inversión y los factores de productividad están en declive; y la fuerza laboral global está en proceso de envejecimiento y no hay una nueva fuerza en expansión que le pueda sustituir.", "El crecimiento del comercio internacional es ahora más débil de lo que fue hace 20 años y China no tendrá los niveles exorbitantes de crecimiento económico que tuvo, impulsando, en parte el aumento de precio de los commodities.", "El estudio del Banco Mundial concluye casi en términos apocalípticos: “Un declive amplio y persistente de largo plazo en términos de crecimiento, impide la capacidad de los países en desarrollo para combatir la pobreza, enfrentar el cambio climático y enfrentar otros objetivos.”", "Ojalá la lectura de esos documentos del FMI y el Banco Mundial no pasen inadvertidos entre los actuales funcionarios del área económica del gobierno dominicano."]}, "12.06.2023": {"img": "https://funglode.org/wp-content/uploads/2023/06/economia-y-reeleccion.jpg", "src": "https://funglode.org/observatorio-global-economia-y-reeleccion/", "paras": ["En la retórica oficial, el criterio que ha predominado durante esta gestión de gobierno es que la República Dominicana constituye un referente regional y hasta mundial en lo concerniente al crecimiento económico, el desarrollo y el bienestar.", "Ahora, sin embargo, hay una realidad innegable, sentida por la población, que no puede seguir siendo ocultada tras estadísticas manipuladas.", "Conforme a un reciente informe del Banco Central se establece que el crecimiento económico experimentado en la República Dominicana durante el periodo enero-abril de este año, fue tan solo de 1.2 por ciento.", "La situación actual es más preocupante si se toma en consideración que entre los sectores más afectados, se encuentra, por ejemplo, la industria local, que tuvo una caída de -2.2 por ciento.", "Igual ocurrió con la construcción, que experimentó un descenso de -3.5 por ciento; el de comercio, que se redujo a 0.4 por ciento; o el de energía y agua, que también sufrió un descenso a 0.8 por ciento.", "El sector de educación, que durante los primeros meses del 2022 había tenido una expansión de 4.8 por ciento, ahora descendió a -2.5 por ciento; y salud, de 11.5 por ciento, a 9.5 por ciento.", "En lo que atañe al sector externo de la economía, zonas francas y turismo, la desaceleración de la economía norteamericana y de la zona euro, que se proyecta sólo crecerán 1.1 y 0.7 para este año, ya empieza a sentirse en nuestro país.", "De esa manera, el sector de zonas francas se desplomó en los primeros meses de este año a la desconcertante cifra de -2.4%; y aunque el sector de hoteles, bares y restaurantes, es decir, turismo, se mantuvo positivo, experimentó, sin embargo, una notable reducción con respecto al primer cuatrimestre del año anterior, al pasar del 42.1 al 14.2 por ciento.", "En resumen, es evidente que durante los primeros meses de este año, 2023, ha habido una situación de parálisis o estancamiento de la economía dominicana, debido a una drástica caída de los sectores productivos, una evidente disminución de la actividad comercial y una baja en el área de servicios.", "En varios estudios de investigación sobre la situación económica, social y política en la República Dominicana realizados durante los últimos 14 meses se percibe la evolución de la percepción de la población dominicana sobre la realidad actual.", "En efecto, de acuerdo con el reporte de Data Marketing de marzo de 2022, para esa fecha, el 45 por ciento de la población dominicana consideraba que el país iba en mala dirección.", "En mayo del mismo año, la firma Impact Research informaba que el 58 por ciento de los encuestados estimaba que el país iba por camino equivocado; y en junio, Research Corporation indicó que la cifra de los inconformes alcanzaba un 68 por ciento.", "Para julio, Data Marketing lo reducía a 48 por ciento. La firma CESP Research, a su vez, señalaba que para septiembre de 2022 el número de insatisfechos se situaba en el 63 por ciento; y para enero del 2023, en 65 por ciento.", "Para el mes de abril del 2023, la empresa ASISA realizaba una encuesta en la que señalaba que un 58 por ciento de las personas encuestadas manifestaba inconformidad con la dirección en que el país se encauzaba.", "Cuando la pregunta se hacía de manera más específica, sobre cómo impactaba la economía en lo personal, las cifras se disparaban. Desde marzo del 2022 a abril del 2023, ninguna firma encuestadora presentó una información por debajo del 60% y el punto máximo lo ofreció la Research Corporation en junio de 2022, con un 68 por ciento.", "En la encuesta más reciente de ASISA, en abril de este año, el 60 por ciento de los encuestados manifestaron sentirse afectados en lo personal por la marcha de la economía.", "Aunque ha sido durante los últimos cuatro meses que la economía dominicana ha sufrido la mayor disminución en su crecimiento, lo cierto es que, desde los últimos 14 meses, entre un mínimo del 48 por ciento de la población y un máximo del 68 por ciento, ya había expresado que la economía dominicana se orientaba por un camino equivocado que le afectaba en lo personal.", "La tendencia predominante en América Latina es la de una relación entre desempeño económico y resultados electorales. Entre los años 2003 y 2013, considerados como la década de oro de la región, la economía tuvo un promedio de crecimiento anual de 4 por ciento del PIB.", "Como consecuencia, fue el periodo en que figuras progresistas como Hugo Chávez, Lula da Silva, Dilma Rousseff, Rafael Correa, Evo Morales, Néstor y Cristina Fernández de Kirchner, la Concertación en Chile y el Frente Amplio en Uruguay se reelegían, con amplio apoyo popular.", "Sin embargo, desde 2014 a 2022, la situación económica ha sido adversa. En el lustro del 2014 al 2019, el crecimiento fue tan solo de 0.5 promedio anual. Con motivo de la pandemia del Covid-19, la contracción llegó a -8.7 por ciento del PIB.", "La política de estímulo fiscal y monetaria produjo una reactivación económica en el 2021, pero sus efectos colaterales dieron origen a una espiral inflacionaria que se ha convertido en la preocupación fundamental de los ciudadanos.", "Frente a eso, las políticas monetarias restrictivas aplicadas por los bancos centrales han conducido a una desaceleración del crecimiento y hasta a quiebra de bancos, como ha ocurrido en Estados Unidos y Suiza, generando incertidumbre en los mercados financieros internacionales.", "Como resultado de esa situación económica que ha afectado el bienestar de los pueblos, de las 17 elecciones presidenciales que se han realizado desde el 2018 al 2022 en América Latina, los gobiernos han sido derrotados en 15 ocasiones. La reelección no ha podido prosperar. La economía ha hecho sentir su látigo en las urnas.", "En la República Dominicana, el Banco Central ha procedido a bajar su tasa de interés de política monetaria en 50 puntos básicos y liberar recursos por cerca de 130 mil millones de pesos, en un intento por reactivar el crecimiento económico.", "Fue lo mismo que hizo en marzo del 2020, al iniciar la pandemia del Covid-19, en vísperas de las elecciones presidenciales de ese año.", "A pesar de eso, el partido de gobierno fue desalojado del poder y las medidas de estímulo monetario del Banco Central se convirtieron, a nivel nacional, en una de las principales chispas para encender la llama de la inflación.", "Al parecer, la historia tiende a repetirse."]}};
+    const TG = [['Estados Unidos','América Latina'],['Finanzas y deuda','República Dominicana','Partidos políticos'],['Crecimiento económico','Finanzas y deuda'],['Partidos políticos','República Dominicana'],['Elecciones','Crecimiento económico'],['Crecimiento económico'],['República Dominicana','Haití'],['Finanzas y deuda'],['Crecimiento económico'],['Educación'],['Estados Unidos'],['Pandemia'],['Haití','República Dominicana'],['Historia','República Dominicana'],['Partidos políticos','República Dominicana'],['Pandemia','Crecimiento económico'],['Elecciones','Partidos políticos','República Dominicana'],['Estados Unidos'],['Estados Unidos'],['Estados Unidos','Elecciones'],['Historia'],['Partidos políticos','Elecciones','República Dominicana'],[],['Pandemia'],['Educación'],['Elecciones','República Dominicana'],[],['Juventud','República Dominicana'],['Narcotráfico'],['Finanzas y deuda']];
+    const TAG_EN = { 'Estados Unidos': 'United States', 'América Latina': 'Latin America', 'Finanzas y deuda': 'Finance & debt', 'República Dominicana': 'Dominican Republic', 'Partidos políticos': 'Political parties', 'Crecimiento económico': 'Economic growth', 'Elecciones': 'Elections', 'Haití': 'Haiti', 'Educación': 'Education', 'Pandemia': 'Pandemic', 'Historia': 'History', 'Juventud': 'Youth', 'Narcotráfico': 'Drug trafficking' };
+    const items = raw.map((r, i) => {
+      const p = r[0].split('.');
+      const c = C[r[1]];
+      return { i, tags: TG[i] || [], c: r[1], year: +p[2], date: (+p[0]) + ' ' + MES[+p[1] - 1] + ' ' + p[2], title: r[2], url: r[3].indexOf('http') === 0 ? r[3] : B + r[3], cat: c.n, bg: c.bg, fg: c.fg, real: !!FULL[r[0]], fimg: FULL[r[0]] ? 'img/9c80c2c186f57dcb921177b422f83972.jpg' : '', fparas: FULL[r[0]] ? FULL[r[0]].paras : [], rt2: FULL[r[0]] ? Math.max(1, Math.round(FULL[r[0]].paras.join(' ').split(/\s+/).length / 220)) + (EN ? ' min read' : ' min de lectura') : '', rtd: FULL[r[0]] ? 'inline-flex' : 'none', rt: FULL[r[0]] ? ' · ' + Math.max(1, Math.round(FULL[r[0]].paras.join(' ').split(/\s+/).length / 220)) + (EN ? ' min read' : ' min de lectura') : '' };
+    });
+    const years = Array.from(new Set(items.map(x => x.year))).sort((a, b) => b - a);
+    const cnt = n => n + ' ' + (n === 1 ? T.col : T.cols);
+
+    const set = o => () => this.setState(o);
+    const filtered = items.filter(x => (cat === null || x.c === cat) && (year === null || x.year === year) && (!s.search || tag === null || x.tags.indexOf(tag) >= 0) && (!q || x.title.toLowerCase().includes(q.toLowerCase())))
+      .map(x => ({ ...x, pick: () => this.setState({ open: x.i }) }));
+    const mkCat = () => [{ label: T.all, on: cat === null, v: null }].concat(C.map((c, i) => ({ label: c.n, on: cat === i, v: i })))
+      .map(k => ({ label: k.label, bg: k.on ? '#024693' : 'transparent', fg: k.on ? '#fff' : 'inherit', pick: set({ cat: k.v }) }));
+    const mkYear = () => [{ label: T.allY, on: year === null, v: null }].concat(years.map(y => ({ label: String(y), on: year === y, v: y })))
+      .map(k => ({ label: k.label, bg: k.on ? '#8a6d00' : 'transparent', fg: k.on ? '#fff' : 'inherit', pick: set({ year: k.v }) }));
+    const mkCatD = () => mkCat().map(k => ({ ...k, bg: k.bg === 'transparent' ? 'transparent' : '#6f5b45', fg: k.bg === 'transparent' ? '#2b2722' : '#fff' }));
+    const mkYearD = () => mkYear().map(k => ({ ...k, bg: k.bg === 'transparent' ? 'transparent' : '#8a8176', fg: k.bg === 'transparent' ? '#2b2722' : '#fff' }));
+    const tagCount = {}; items.forEach(x => x.tags.forEach(g => { tagCount[g] = (tagCount[g] || 0) + 1; }));
+    const tagKeys = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a] || a.localeCompare(b, 'es'));
+    const tagName = g => (s.lang === 'en' ? TAG_EN[g] || g : g);
+    const mkS = (list, cur, key) => list.map(k => { const on = cur === k.v; return { label: k.label, n: String(k.n), dot: on ? '#6f5b45' : 'transparent', fg: on ? '#6f5b45' : '#2b2722', w: on ? 600 : 400, pick: set({ [key]: k.v }) }; });
+    const catS = mkS([{ label: T.all, v: null, n: items.length }].concat(C.map((c, i) => ({ label: c.n, v: i, n: items.filter(x => x.c === i).length }))), cat, 'cat');
+    const yearS = mkS([{ label: T.allY, v: null, n: items.length }].concat(years.map(y => ({ label: String(y), v: y, n: items.filter(x => x.year === y).length }))), year, 'year');
+    const tagS = mkS([{ label: T.allT, v: null, n: items.length }].concat(tagKeys.map(g => ({ label: tagName(g), v: g, n: tagCount[g] }))), tag, 'tag');
+    const fo = { openC: !s.xc, openY: !s.xy, openT: !s.xt, rotC: s.xc ? '0deg' : '180deg', rotY: s.xy ? '0deg' : '180deg', rotT: s.xt ? '0deg' : '180deg', tgC: () => this.setState({ xc: !s.xc }), tgY: () => this.setState({ xy: !s.xy }), tgT: () => this.setState({ xt: !s.xt }) };
+    const mkTagD = () => [{ label: T.allT, n: '', on: tag === null, v: null }].concat(tagKeys.map(g => ({ label: '#' + tagName(g), n: String(tagCount[g]), on: tag === g, v: g })))
+      .map(k => ({ label: k.label, n: k.n, bg: k.on ? '#6f5b45' : 'rgba(111,91,69,.09)', fg: k.on ? '#fff' : '#2b2722', pick: set({ tag: k.v }) }));
+
+    const isIntro = stage === 'intro', isHero = stage === 'hero', isCards = stage === 'cards', isYears = stage === 'years', isList = stage === 'list';
+    const heroOn = isIntro || isHero;
+    const cards = C.map((c, i) => ({
+      n: String(i + 1).padStart(2, '0'), name: c.n, desc: c.d, bg: c.bg, fg: c.fg, l1: ['E','G','D','E','H','S'][i], l2: ['G','P','P','C','M','S'][i], amp: false, rbg: hover === i ? '#012f63' : '#e4e0d1', nfg: hover === i ? '#ffffff' : '#012f63',
+      count: cnt(items.filter(x => x.c === i).length),
+      flex: hover === null ? 1 : (hover === i ? 3.6 : 1),
+      show: hover === i ? 1 : 0, mh: hover === i ? 180 : 0,
+      ty: isCards ? '0%' : '115%', delay: isCards ? 90 * i : 0,
+      enter: () => this.setState({ hover: i }),
+      pick: () => this.setState({ stage: 'list', cat: i, year: null, hover: null })
+    }));
+    const PH = [['img/cfca5b00819f1cff1813d8ca228760ff.jpg', 'img/0ebb9378206a98b9116e7670d718803d.jpg'], ['img/0ebb9378206a98b9116e7670d718803d.jpg', 'img/29f1f2140e6a9a3302595e13e1fbeb16.jpg'], ['img/4db815d906848e23113c59c55c1d11d2.jpg', 'img/9c80c2c186f57dcb921177b422f83972.jpg', 'img/29f1f2140e6a9a3302595e13e1fbeb16.jpg'], ['img/1ec364408fe6356b2fe0d036b8aba0c8.jpg', 'img/914c04f9d40f8479397c314f83259a74.jpg'], ['img/5b89b052af6145cc77a24f14b182bf07.jpg', 'img/563b19a5366ef24e82b95f6a7659ed1c.jpg', 'img/914c04f9d40f8479397c314f83259a74.jpg'], ['img/29f1f2140e6a9a3302595e13e1fbeb16.jpg', 'img/cfca5b00819f1cff1813d8ca228760ff.jpg']];
+    const coverOf = x => ({ year: x.year, title: x.title, bg: x.bg, fg: x.fg, cat: x.cat, img: x.fimg || PH[x.c][x.i % PH[x.c].length] });
+    const idx = [0, 3, 7, 9, 12, 15, 17, 19, 21, 23, 25, 5, 10, 14];
+    const introCovers = idx.map((k, j) => ({ ...coverOf(items[k]), x: ((j % 7) - 3) * 150 + ((j * 37) % 40 - 20), y: (j < 7 ? -90 : 80) + ((j * 23) % 30 - 15), r: ((j * 53) % 30) - 15, delay: (j * 0.2).toFixed(2) }));
+    const tk = items.filter((_, k) => k % 2 === 0).map(coverOf);
+    const op = open === null ? { title: '', url: '#', bg: '#024693', fg: '#fff', cat: '', year: '', date: '', rt: '', rt2: '', rtd: 'none', real: false, fimg: '', sample: false, fparas: [] } : { ...items[open], sample: !items[open].real };
+    const SF = "'Source Serif 4',serif";
+    const opParas = op.real
+      ? op.fparas.map((tx, ix) => tx.indexOf('## ') === 0
+          ? { tx: tx.slice(3), mt: '18px 0 0', fam: "'Inter Tight',sans-serif", fs: '24px', lh: '1.25', fw: '600', fst: 'normal', col: '#012f63' }
+          : { tx, mt: '0', fam: SF, fs: '19px', lh: '1.75', fw: '400', fst: 'normal', col: '#1b1f2e' })
+      : [{ tx: T.entry, mt: '0', fam: SF, fs: '22px', lh: '1.5', fw: '400', fst: 'italic', col: '#5b6078' }, { tx: T.body, mt: '0', fam: SF, fs: '19px', lh: '1.7', fw: '400', fst: 'normal', col: '#1b1f2e' }];
+    const listTitle = cat !== null ? C[cat].n : (year !== null ? String(year) : T.allcols);
+    const listKicker = cat !== null ? T.topic : (year !== null ? T.anos : 'Observatorio Global');
+    const darkHead = search || isList;
+    const used = {};
+    const panels = filtered.map((x, k) => { used[x.c] = used[x.c] || 0; const arr = PH[x.c]; const img0 = arr[used[x.c] % arr.length]; used[x.c] += 1; const img = img0; const real = x.fparas.filter(z => z.indexOf('## ') !== 0); const cut = z => z.length > 250 ? z.slice(0, 250).replace(/\s+\S*$/, '') + '…' : z; return { ...x, go: () => this._goto(k + 1), img, p1: x.real ? cut(real[0]) : T.p1, p2: x.real ? cut(real[1]) : T.p2, n: String(k + 1).padStart(2, '0'), pbg: k % 2 ? '#f4f1ea' : '#00142e', pfg: k % 2 ? '#012f63' : '#ffffff', acc: (x.c === 1 || x.c === 2 || x.c === 3) ? '#012f63' : '#D6AE00', c0: x.c === 0, c1: x.c === 1, c2: x.c === 2, c3: x.c === 3, c4: x.c === 4, c5: x.c === 5 }; });
+    const introChips = (cat !== null ? mkYear() : mkCat()).map(k => ({ label: k.label, bg: k.bg === 'transparent' ? 'transparent' : '#D6AE00', fg: k.bg === 'transparent' ? '#fff' : '#012f63', pick: k.pick }));
+    const ys = filtered.map(x => x.year);
+    const rangeText = ys.length ? (Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : Math.min(...ys) + ' — ' + Math.max(...ys)) : '';
+    return {
+      t: T, heroO: heroOn ? 1 : 0, heroPE: heroOn ? 'auto' : 'none', titleY: isIntro ? '20px' : '0px', tickerY: heroOn ? '0%' : '120%',
+      listO: (isList || isYears) ? 1 : 0, listPE: (isList || isYears) ? 'auto' : 'none', isYears, isList,
+      yearCards: years.map((y, yi) => ({ year: y, n: String(yi + 1).padStart(2, '0'), desc: (this.state && this.state.lang === 'en' ? 'Columns published in ' : 'Columnas publicadas en ') + y, count: cnt(items.filter(x => x.year === y).length), pick: () => this.setState({ stage: 'list', year: y, cat: null }) })),
+      listTitle, listKicker, listCount: cnt(filtered.length) + ' ' + T.inDemo,
+      catChips: mkCat(), yearChips: mkYear(), catChipsD: mkCatD(), yearChipsD: mkYearD(), tagChipsD: mkTagD(), catS, yearS, tagS, ...fo,
+      rows: filtered.map(x => ({ ...x, himg: x.fimg || PH[x.c][x.i % PH[x.c].length], hov: () => this.setState({ hv: x.i }) })), hvO: s.hv === undefined || s.hv === null ? 0 : 1, hvImg: (s.hv === undefined || s.hv === null) ? '' : (items[s.hv].fimg || PH[items[s.hv].c][s.hv % PH[items[s.hv].c].length]), hvOff: () => this.setState({ hv: null }), cards, cardsBg: isCards ? '#ffffff' : 'rgba(255,255,255,0)', cardsO: isCards ? 1 : 0, cardsPE: isCards ? 'auto' : 'none',
+      leave: () => this.setState({ hover: null }),
+      hc: darkHead ? '#ffffff' : '#012f63', hb: (isList && !search) ? 'difference' : 'normal', headO: isIntro ? 0 : 1,
+      panels, rangeText, countText: cnt(filtered.length), i0: cat === 0, i1: cat === 1, i2: cat === 2, i3: cat === 3, i4: cat === 4, i5: cat === 5, rowCount: filtered.length, heroBg: cat !== null ? C[cat].bg : '#024693', heroFg: cat !== null ? C[cat].fg : '#ffffff',
+      onWheel: e => { const el = e.currentTarget; const tl = e.target && e.target.closest && e.target.closest('.tlist'); if (tl && tl.scrollWidth > tl.clientWidth + 2) { const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; const atStart = tl.scrollLeft <= 0 && d < 0, atEnd = tl.scrollLeft + tl.clientWidth >= tl.scrollWidth - 1 && d > 0; if (!atStart && !atEnd) { tl.scrollLeft += d; return; } } if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) el.scrollLeft += e.deltaY; },
+      showExit: isList && !search && open === null, exitTopic: () => this.setState({ stage: cat !== null ? 'cards' : 'years', cat: null, year: null }),
+      goCards: () => this.setState({ stage: 'cards', search: false, open: null }),
+      goYears: () => this.setState({ stage: 'years', search: false, open: null, cat: null, year: null }),
+      goHome: () => this.setState({ stage: 'hero', search: false, open: null, cat: null, year: null }),
+      openSearch: () => this.setState({ search: true }), closeSearch: () => this.setState({ search: false }),
+      setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }), esO: EN ? 0.55 : 1, enO: EN ? 1 : 0.55,
+      searchOpen: search, q, onQ: e => this.setState({ q: e.target.value }),
+      hasOpen: open !== null, op, opParas, closeOpen: () => this.setState({ open: null }),
+      introO: isIntro ? 1 : 0, introPE: isIntro ? 'auto' : 'none', introCovers, ticker: tk.concat(tk),
+      skip: () => this.setState({ stage: 'hero' })
+    };
+  }
+}
+
+dcMount(Component, document.getElementById('tpl'), document.getElementById('root'), {});
+</script>
+</body>
+</html>
