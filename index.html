@@ -168,12 +168,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
 
   <!-- CABECERA -->
   <div style="position:absolute;top:0;left:0;right:0;height:72px;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;color:{{hc}};mix-blend-mode:{{hb}};opacity:{{headO}};transition:color .5s,opacity .5s">
-    <div style="display:flex;gap:28px;font-size:15px;font-weight:500">
+    <div style="display:flex;gap:28px;font-size:clamp(16px,.85vw + 4px,21px);font-weight:500">
       <button onClick="{{goCards}}">{{t.temas}}</button>
       <button onClick="{{goYears}}">{{t.anos}}</button>
     </div>
-    <button onClick="{{goHome}}" style="font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase">Observatorio Global</button>
-    <div style="display:flex;gap:24px;justify-content:flex-end;align-items:center;font-size:15px;font-weight:500">
+    <button onClick="{{goHome}}" style="font-size:clamp(16px,.85vw + 4px,21px);font-weight:600;letter-spacing:.2em;text-transform:uppercase">Observatorio Global</button>
+    <div style="display:flex;gap:24px;justify-content:flex-end;align-items:center;font-size:clamp(16px,.85vw + 4px,21px);font-weight:500">
       <button onClick="{{openSearch}}" style="display:flex;align-items:center;gap:8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>{{t.buscar}}</button>
       <span style="display:flex;gap:6px"><button onClick="{{setEs}}" style="opacity:{{esO}}">ES</button><span aria-hidden="true">/</span><button onClick="{{setEn}}" style="opacity:{{enO}}">EN</button></span>
     </div>
