@@ -302,7 +302,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
           <sc-if value="{{e.ind}}" hint-placeholder-val="{{ false }}">
             <div class="msec" data-ind="1" lang="es" style="flex:0 0 auto;box-sizing:border-box;margin:var(--v) 28px;display:flex;gap:56px;align-items:flex-start;text-align:justify;hyphens:auto;-webkit-hyphens:auto">
               <sc-for list="{{e.cols}}" as="c" hint-placeholder-count="2">
-                <div class="mcol" style="flex:0 0 440px;width:440px;height:100%;overflow:hidden">
+                <div class="mcol" data-c="{{c.c}}" style="flex:0 0 440px;width:440px;height:100%;overflow:hidden">
                   <sc-for list="{{c.paras}}" as="q" hint-placeholder-count="3">
                     <p data-pi="{{q.pi}}" data-po="{{q.po}}" style="margin:{{q.mt}};margin-bottom:{{q.mb}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};color:{{q.col}};text-align:{{q.ta}};text-align-last:{{q.tl}};text-indent:{{q.ti}};orphans:1;widows:1;transition:background .4s">{{q.tx}}</p>
                   </sc-for>
@@ -525,7 +525,7 @@ class Component extends DCLogic {
             if (el._p !== key) { el._p = key; el.style.transform = 'translateX(' + tx + 'px)'; el.style.opacity = op; }
           });
           if (sel === '.rscroll') {
-            const key = (this.state || {}).fsz + '|' + hs.clientHeight + '|' + hs.querySelectorAll('.msec').length + '|' + (((this.state || {}).cuts || []).map(c => c.p + '.' + c.o).join(',')) + '|' + (document.fonts ? Array.from(document.fonts).filter(x => x.status === 'loaded').length : 0);
+            const key = (this.state || {}).fsz + '|' + hs.clientHeight + '|' + hs.querySelectorAll('.msec').length + '|' + (((this.state || {}).cuts || []).map(c => c.p + '.' + c.o).join(',')) + '|' + (((this.state || {}).cst || []).map(c => c.p + '.' + c.o).join(',')) + '|' + (document.fonts ? Array.from(document.fonts).filter(x => x.status === 'loaded').length : 0);
             if (key !== this._mk) { this._mk = key; this._mt = performance.now() + 600; this._measure(); }
             else if (this._mt && performance.now() > this._mt) { this._mt = 0; this._measure(); }
             const pr = document.querySelector('.rprog');
@@ -607,7 +607,7 @@ class Component extends DCLogic {
           for (let c = prev + 1; c <= M - 1 - (targets.length - 1 - k); c++) { if (!starts[c]) continue; const d = Math.abs(cum(starts[c]) - tg * T); if (d < bd) { bd = d; best = c; } }
           if (best > 0) { prev = best; cols.push(best); let b = starts[best]; if (fl.texts[b.p].indexOf('## ') === 0) b = { p: b.p, o: 0 }; cuts.push(b); }
         });
-        cols.push(M); const ccn = cols.slice(1).map((c, k) => c - cols[k]); this._fx = 0;
+        cols.push(M); const ccn = cols.slice(1).map((c, k) => c - cols[k]); this._fx = 0; this._cx = 0;
         const cst = starts.slice(0, M).map((b, c) => b || starts[c - 1]).map(b => fl.texts[b.p].indexOf('## ') === 0 ? { p: b.p, o: 0 } : b);
         this.setState({ cuts, ccn, cst, cbd: cols, cop: st.open, cfs: fsz });
       } finally { box.remove(); }
@@ -637,6 +637,24 @@ class Component extends DCLogic {
     const st = this.state || {}, W = COL + GAP, rg = document.createRange();
     const colAt = (tn, k, left) => { for (let j = k; j < Math.min(tn.length, k + 6); j++) { rg.setStart(tn, j); rg.setEnd(tn, j + 1); const r = rg.getClientRects(); if (r.length && r[0].width > 0) return Math.floor((r[0].left - left + 2) / W); } return -1; };
     const els = Array.prototype.slice.call(rs.querySelectorAll('.msec'));
+    if (st.cst && this._flow && (this._cx || 0) < 24) {
+      const mc = rs.querySelectorAll('.mcol');
+      for (let q = 0; q < mc.length; q++) {
+        const col = mc[q]; if (col.scrollHeight <= col.clientHeight + 1) continue;
+        const lim = col.getBoundingClientRect().bottom + 1, c = +col.dataset.c; let found = null;
+        const ps = col.querySelectorAll('p');
+        for (let k = 0; k < ps.length && !found; k++) {
+          const tn = ps[k].firstChild; if (!tn || !tn.length) continue;
+          const bot = j => { for (let x = j; x < Math.min(tn.length, j + 6); x++) { rg.setStart(tn, x); rg.setEnd(tn, x + 1); const r = rg.getClientRects(); if (r.length && r[0].width > 0) return r[0].bottom; } return -1; };
+          let e = tn.length - 1; while (e > 0 && bot(e) < 0) e--;
+          if (bot(e) <= lim) continue;
+          let lo = 0, hi = e; while (lo < hi) { const m = (lo + hi) >> 1; if (bot(m) > lim) hi = m; else lo = m + 1; }
+          const pi = +ps[k].dataset.pi, tx = this._flow.texts[pi];
+          found = { p: pi, o: tx.indexOf('## ') === 0 ? 0 : (+ps[k].dataset.po || 0) + lo };
+        }
+        if (found && c + 1 < st.cst.length) { const cst = st.cst.slice(); cst[c + 1] = found; this._cx = (this._cx || 0) + 1; this.setState({ cst }); return; }
+      }
+    }
     if (!st.cst && st.cuts && st.ccn && this._flow && els.length === st.cuts.length + 1 && (this._fx || 0) < 12) {
       for (let i = 0; i < els.length - 1; i++) {
         if (ns[i] <= st.ccn[i]) continue;
@@ -848,7 +866,7 @@ class Component extends DCLogic {
             arr[0].mt = '0';
             const ends = []; arr.forEach((m, ix) => { if (m.full && ix < arr.length - 1) ends.push(ix); });
             const pick = ends.length >= 2 ? ends[1] : (ends.length ? ends[0] : -1); if (pick >= 0) arr[pick].mb = '20px';
-            cols.push({ paras: arr });
+            cols.push({ paras: arr, c });
           }
           if (cols.length) S.push({ ...base, isText: true, flow: false, ind: true, cols });
         }
