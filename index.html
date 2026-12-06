@@ -554,7 +554,7 @@ class Component extends DCLogic {
     const go = () => {
       if (this._fk !== ik) return;
       const box = document.createElement('div'); box.lang = 'es';
-      box.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;text-align:justify;hyphens:auto;-webkit-hyphens:auto;column-fill:auto;column-width:' + COL + 'px;column-gap:' + GAP + 'px;width:' + (60 * (COL + GAP)) + 'px;height:' + Math.round(availH) + 'px';
+      box.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;text-align:justify;hyphens:auto;-webkit-hyphens:auto;column-fill:auto;column-width:' + COL + 'px;column-gap:' + GAP + 'px;width:' + (60 * COL + 59 * GAP) + 'px;height:' + Math.round(availH) + 'px';
       const ps = fl.paras.map(m => { const p = document.createElement('p'); p.style.cssText = 'margin:' + m.mt + ';font-family:' + m.fam + ';font-size:' + m.fs + ';line-height:' + m.lh + ';font-weight:' + m.fw + ';text-align:' + m.ta + ';orphans:1;widows:1'; p.textContent = m.tx; box.appendChild(p); return p; });
       document.body.appendChild(box);
       try {
