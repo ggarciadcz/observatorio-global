@@ -252,7 +252,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
   <!-- COLUMNA ABIERTA -->
   <sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
     <div style="position:absolute;inset:0;z-index:70;background:#f4f1ea;display:flex;animation:expandIn .7s cubic-bezier(.2,.8,.2,1) both">
-      <sc-if value="{{canMag}}" hint-placeholder-val="{{ false }}"><button onClick="{{toMag}}" aria-label="Ver en formato revista" title="Ver en formato revista" style="position:absolute;top:20px;right:32px;z-index:5;display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #6f5b45;color:#6f5b45;background:#f4f1ea;border-radius:999px;font-size:13px;font-weight:500;line-height:1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16M6.5 9h2.5M6.5 12h2.5M15 9h2.5M15 12h2.5"/></svg>{{t.mag}}</button></sc-if>
+      <sc-if value="{{canMag}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:20px;right:32px;z-index:5;display:flex;align-items:center;gap:6px;color:#6f5b45">
+        <button onClick="{{toMag}}" aria-label="Ver en formato revista" title="Ver en formato revista" style="margin-right:2px;display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #6f5b45;color:#6f5b45;background:#f4f1ea;border-radius:999px;font-size:13px;font-weight:500;line-height:1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16M6.5 9h2.5M6.5 12h2.5M15 9h2.5M15 12h2.5"/></svg>{{t.mag}}</button>
+        <button onClick="{{fsDown}}" aria-label="Reducir texto" style="opacity:{{fsDownO}};padding:7px 11px;border:1px solid #6f5b45;background:#f4f1ea;border-radius:999px;font-size:12px;font-weight:500;line-height:1">A−</button>
+        <button onClick="{{fsUp}}" aria-label="Aumentar texto" style="opacity:{{fsUpO}};padding:6px 11px;border:1px solid #6f5b45;background:#f4f1ea;border-radius:999px;font-size:17px;font-weight:500;line-height:1">A+</button>
+        <button onClick="{{toggleAudio}}" aria-label="Escuchar la columna" style="margin-left:8px;display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #6f5b45;background:transparent;border-radius:999px;font-size:13px;font-weight:500;line-height:1">
+          <sc-if value="{{audPlaying}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg></sc-if>
+          <sc-if value="{{audNotPlaying}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg></sc-if>
+          {{audText}}
+        </button>
+      </div></sc-if>
       <div style="flex:0 0 38%;box-sizing:border-box;padding:40px;display:flex;flex-direction:column;justify-content:space-between;background:{{op.bg}};color:{{op.fg}}">
         <button onClick="{{closeOpen}}" style="font-size:15px;font-weight:500">← {{t.close}}</button>
         <div>
@@ -265,7 +274,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
         <h2 style="margin:0;font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.03em">{{op.title}}</h2>
         <sc-if value="{{op.real}}" hint-placeholder-val="{{ false }}"><img src="{{op.fimg}}" alt="" style="width:100%;height:340px;object-fit:cover;display:block;background:#012f63"></sc-if>
         <sc-for list="{{opParas}}" as="q" hint-placeholder-count="6">
-          <p style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};font-style:{{q.fst}};color:{{q.col}}">{{q.tx}}</p>
+          <p data-pi="{{q.pi}}" style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};font-style:{{q.fst}};color:{{q.col}};transition:background .4s">{{q.tx}}</p>
         </sc-for>
         <sc-if value="{{op.sample}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8a6d00;letter-spacing:.08em;text-transform:uppercase">Texto de muestra — esta columna aún no está cargada</span></sc-if>
         <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
@@ -818,7 +827,7 @@ class Component extends DCLogic {
     const SF = "'Source Serif 4',serif";
     op.readLabel = op.url.indexOf('listindiario') >= 0 ? T.read : 'Leer en Funglode';
     const web = !!s.web;
-    const edReader = open !== null && op.real && op.c === 0 && !web;
+    const edReader = open !== null && op.real && !web;
     const QUOTES = { '12.06.2023': 'La economía ha hecho sentir su látigo en las urnas.', '17.04.2023': 'Se trata, pues, de una década perdida para la economía mundial.' };
     const FSM = [0.9, 1, 1.14, 1.3, 1.5], fsz = s.fsz === undefined ? 1 : s.fsz, mult = FSM[fsz];
     const LN = 'calc(clamp(16px,2.05vh,19px) * ' + mult + ' * 1.65)';
@@ -865,7 +874,7 @@ class Component extends DCLogic {
             const arr = slice(CS[c], c + 1 < MC ? CS[c + 1] : END); if (!arr.length) continue;
             arr[0].mt = '0';
             const ends = []; arr.forEach((m, ix) => { if (m.full && ix < arr.length - 1) ends.push(ix); });
-            const pick = ends.length >= 2 ? ends[1] : (ends.length ? ends[0] : -1); if (pick >= 0) arr[pick].mb = '20px';
+            const pick = ends.length >= 2 ? ends[1] : (ends.length ? ends[0] : -1); if (pick >= 0) { const nx = arr[pick + 1]; if (nx && FP[nx.pi].indexOf('## ') === 0 && nx.po === 0) nx.mt = 'calc(' + LN + ' + 20px) 0 0'; else arr[pick].mb = '20px'; }
             cols.push({ paras: arr, c });
           }
           if (cols.length) S.push({ ...base, isText: true, flow: false, ind: true, cols });
@@ -882,8 +891,8 @@ class Component extends DCLogic {
     }
     const opParas = op.real
       ? op.fparas.map((tx, ix) => tx.indexOf('## ') === 0
-          ? { tx: tx.slice(3), mt: '18px 0 0', fam: "'Inter Tight',sans-serif", fs: '24px', lh: '1.25', fw: '600', fst: 'normal', col: '#012f63' }
-          : { tx, mt: '0', fam: SF, fs: '19px', lh: '1.75', fw: '400', fst: 'normal', col: '#1b1f2e' })
+          ? { tx: tx.slice(3), pi: ix, mt: '18px 0 0', fam: "'Inter Tight',sans-serif", fs: 'calc(24px * ' + mult + ')', lh: '1.25', fw: '600', fst: 'normal', col: '#012f63' }
+          : { tx, pi: ix, mt: '0', fam: SF, fs: 'calc(19px * ' + mult + ')', lh: '1.75', fw: '400', fst: 'normal', col: '#1b1f2e' })
       : [{ tx: T.entry, mt: '0', fam: SF, fs: '22px', lh: '1.5', fw: '400', fst: 'italic', col: '#5b6078' }, { tx: T.body, mt: '0', fam: SF, fs: '19px', lh: '1.7', fw: '400', fst: 'normal', col: '#1b1f2e' }];
     const listTitle = cat !== null ? C[cat].n : (year !== null ? String(year) : T.allcols);
     const listKicker = cat !== null ? T.topic : (year !== null ? T.anos : 'Observatorio Global');
@@ -911,7 +920,7 @@ class Component extends DCLogic {
       openSearch: () => this.setState({ search: true }), closeSearch: () => this.setState({ search: false }),
       setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }), esO: EN ? 0.55 : 1, enO: EN ? 1 : 0.55,
       searchOpen: search, q, onQ: e => this.setState({ q: e.target.value }),
-      hasOpen: open !== null && !edReader, edOpen: edReader, edTrack, op, opParas, closeOpen: () => { this._stopAudio(); this.setState({ open: null, web: false }); }, hasNext: !!nxt, nx: nxt || { title: '', date: '', rt2: '', rtd: 'none' }, goNext: () => { this._stopAudio(); if (nxt) { this.setState({ open: nxt.i, web: false }); setTimeout(() => { const r = document.querySelector('.rscroll'); if (r) r.scrollLeft = 0; this._measure && this._measure(); }, 60); } }, toWeb: () => { this._stopAudio(); this.setState({ web: true }); }, toMag: () => this.setState({ web: false }), canMag: open !== null && !!op.real && op.c === 0,
+      hasOpen: open !== null && !edReader, edOpen: edReader, edTrack, op, opParas, closeOpen: () => { this._stopAudio(); this.setState({ open: null, web: false }); }, hasNext: !!nxt, nx: nxt || { title: '', date: '', rt2: '', rtd: 'none' }, goNext: () => { this._stopAudio(); if (nxt) { this.setState({ open: nxt.i, web: false }); setTimeout(() => { const r = document.querySelector('.rscroll'); if (r) r.scrollLeft = 0; this._measure && this._measure(); }, 60); } }, toWeb: () => { this._stopAudio(); this.setState({ web: true }); }, toMag: () => this.setState({ web: false }), canMag: open !== null && !!op.real,
       fsDown: () => this.setState({ fsz: Math.max(0, fsz - 1) }), fsUp: () => this.setState({ fsz: Math.min(4, fsz + 1) }), fsDownO: fsz <= 0 ? 0.35 : 1, fsUpO: fsz >= 4 ? 0.35 : 1,
       audPlaying: s.aud === 'play', audNotPlaying: s.aud !== 'play', audText: s.aud === 'play' ? 'Pausar' : (s.aud === 'pause' ? 'Continuar' : 'Escuchar'),
       toggleAudio: () => this._audio(op.fparas, op.title),
