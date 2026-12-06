@@ -282,9 +282,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
       <div class="rscroll" style="--v:max(84px,calc((100vh - 880px) / 2));position:absolute;inset:0;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:none">
         <sc-for list="{{edTrack}}" as="e" hint-placeholder-count="4">
           <sc-if value="{{e.isTitle}}" hint-placeholder-val="{{ true }}">
-            <div style="flex:0 0 auto;box-sizing:border-box;display:flex;gap:64px;align-items:stretch;padding:var(--v) 72px var(--v) 0">
+            <div style="flex:0 0 auto;box-sizing:border-box;display:flex;gap:64px;align-items:stretch;padding:0 72px 0 0">
               <div style="flex:0 0 auto;align-self:stretch;width:min(72vh,46vw);position:relative;overflow:hidden;background:#012f63"><img src="{{op.fimg}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
-              <div style="width:min(520px,36vw);align-self:flex-end;display:flex;flex-direction:column;gap:22px;padding-bottom:0">
+              <div style="width:min(520px,36vw);align-self:flex-end;display:flex;flex-direction:column;gap:22px;padding-bottom:var(--v)" data-ib="1">
                 <div style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6f5b45;font-weight:600">{{op.cat}}</div>
                 <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:400;font-size:clamp(38px,7.2vh,68px);line-height:1.05;letter-spacing:-.01em;color:#012f63">{{op.title}}</h2>
                 <div style="display:flex;flex-direction:column;gap:40px;font-size:14px;color:#5b6078"><div>Leonel Fernández · Observatorio Global</div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="display:inline-flex;align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="4.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><circle cx="12" cy="15.2" r="1.5" fill="currentColor" stroke="none"/></svg>{{op.date}}</span><span style="display:{{op.rtd}};align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>{{op.rt2}}</span></div></div>
@@ -295,33 +295,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
           <sc-if value="{{e.isText}}" hint-placeholder-val="{{ false }}">
             <div class="msec" lang="es" style="flex:0 0 auto;box-sizing:border-box;margin:var(--v) 28px;width:440px;column-width:440px;column-gap:56px;column-fill:auto;text-align:justify;hyphens:auto;-webkit-hyphens:auto">
               <sc-for list="{{e.paras}}" as="q" hint-placeholder-count="3">
-                <p data-pi="{{q.pi}}" style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};color:{{q.col}};text-align:{{q.ta}};orphans:2;widows:2;transition:background .4s">{{q.tx}}</p>
+                <p data-pi="{{q.pi}}" style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};color:{{q.col}};text-align:{{q.ta}};text-align-last:{{q.tl}};orphans:1;widows:1;transition:background .4s">{{q.tx}}</p>
               </sc-for>
             </div>
           </sc-if>
           <sc-if value="{{e.isPair}}" hint-placeholder-val="{{ false }}">
-            <div style="flex:0 0 auto;box-sizing:border-box;margin:0 40px;padding:var(--v) 0;width:min(38vw,500px);display:flex;flex-direction:column;justify-content:flex-start;gap:12px">
+            <div style="flex:0 0 auto;box-sizing:border-box;margin:0 40px;padding:calc(var(--v) - 20px) 0;width:min(38vw,500px);display:flex;flex-direction:column;justify-content:flex-start;gap:12px">
               <div style="flex:1 1 0;min-height:0;width:100%;position:relative;overflow:hidden;background:#012f63"><img class="plx" data-sp="0.9" src="{{e.im1}}" alt="" style="position:absolute;top:0;left:-15%;width:130%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.06)"></div>
               <div style="flex:1 1 0;min-height:0;width:100%;position:relative;overflow:hidden;background:#012f63"><img class="plx" data-sp="1.7" src="{{e.im2}}" alt="" style="position:absolute;top:0;left:-20%;width:140%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.06)"></div>
             </div>
           </sc-if>
           <sc-if value="{{e.isTall}}" hint-placeholder-val="{{ false }}">
-            <div style="flex:0 0 min(380px,28vw);box-sizing:border-box;margin:var(--v) 36px;position:relative;overflow:hidden;background:#012f63"><img class="plx" data-sp="0.6" src="{{e.im1}}" alt="" style="position:absolute;top:0;left:-14%;width:128%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)"></div>
+            <div style="flex:0 0 min(380px,28vw);box-sizing:border-box;margin:calc(var(--v) - 20px) 36px;position:relative;overflow:hidden;background:#012f63"><img class="plx" data-sp="0.6" src="{{e.im1}}" alt="" style="position:absolute;top:0;left:-14%;width:128%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)"></div>
           </sc-if>
           <sc-if value="{{e.isQuote}}" hint-placeholder-val="{{ false }}">
-            <div style="flex:0 0 min(620px,44vw);box-sizing:border-box;margin:var(--v) 28px;display:flex;flex-direction:column;justify-content:center;padding:0 56px;gap:24px;background:#D6AE00;color:#012f63">
+            <div style="flex:0 0 min(620px,44vw);box-sizing:border-box;margin:calc(var(--v) - 20px) 28px;display:flex;flex-direction:column;justify-content:center;padding:0 56px;gap:24px;background:#D6AE00;color:#012f63">
               <span style="font-family:'Source Serif 4',serif;font-size:130px;line-height:.5;height:52px">“</span>
               <span style="font-family:'Source Serif 4',serif;font-size:clamp(32px,5.8vh,54px);line-height:1.12;letter-spacing:-.01em">{{e.qtx}}</span>
             </div>
           </sc-if>
           <sc-if value="{{e.isEnd}}" hint-placeholder-val="{{ false }}">
-            <div style="flex:0 0 auto;width:min(560px,40vw);box-sizing:border-box;margin:0 28px 0 40px;padding:0 72px 0 0;display:flex;flex-direction:column;justify-content:center;gap:24px">
-              <span style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6f5b45;font-weight:600">Fin de la columna</span>
-              <span style="font-family:'Source Serif 4',serif;font-size:clamp(28px,4.8vh,44px);line-height:1.1;color:#012f63">{{op.title}}</span>
-              <div style="display:flex;gap:12px;flex-wrap:wrap">
-                <button onClick="{{closeOpen}}" style="background:#6f5b45;color:#fff;border-radius:999px;padding:14px 26px;font-size:15px;font-weight:500">← {{t.exit}}</button>
-                <a href="{{op.url}}" target="_blank" style="border:1.5px solid #6f5b45;color:#6f5b45;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:500;text-decoration:none">{{op.readLabel}} ↗</a>
-              </div>
+            <div style="flex:0 0 auto;width:min(640px,46vw);box-sizing:border-box;margin:0 28px 0 40px;padding:0 72px 0 0;display:flex;flex-direction:column;justify-content:center">
+              <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{goNext}}" aria-label="{{nx.title}}" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;text-align:left;color:#2b2722">
+                  <span style="font-family:'Source Serif 4',serif;font-size:21px;font-weight:400;line-height:1.25">{{nx.title}}</span>
+                  <span style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:1.5px solid #6f5b45;color:#6f5b45"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </sc-if>
             </div>
           </sc-if>
         </sc-for>
@@ -501,7 +501,7 @@ class Component extends DCLogic {
             if (el._p !== key) { el._p = key; el.style.transform = 'translateX(' + tx + 'px)'; el.style.opacity = op; }
           });
           if (sel === '.rscroll') {
-            const key = (this.state || {}).fsz + '|' + hs.clientHeight + '|' + hs.querySelectorAll('.msec').length;
+            const key = (this.state || {}).fsz + '|' + hs.clientHeight + '|' + hs.querySelectorAll('.msec').length + '|' + (((this.state || {}).cuts || []).map(c => c.p + '.' + c.o).join(',')) + '|' + (document.fonts ? Array.from(document.fonts).filter(x => x.status === 'loaded').length : 0);
             if (key !== this._mk) { this._mk = key; this._mt = performance.now() + 600; this._measure(); }
             else if (this._mt && performance.now() > this._mt) { this._mt = 0; this._measure(); }
             const pr = document.querySelector('.rprog');
@@ -515,10 +515,11 @@ class Component extends DCLogic {
     this._raf = requestAnimationFrame(tick);
   }
   componentWillUnmount() { document.removeEventListener('mousemove', this._ym); cancelAnimationFrame(this._yr); this._killCursor(); this._stopAudio(); document.removeEventListener('wheel', this._wh); clearTimeout(this._t); cancelAnimationFrame(this._raf); cancelAnimationFrame(this._sa); }
+  _hlClear() { (this._hl || []).forEach(e => { e.style.background = ''; }); this._hl = null; }
   _stopAudio() {
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     this._aid = (this._aid || 0) + 1;
-    if (this._hl) { this._hl.style.background = ''; this._hl = null; }
+    this._hlClear();
     if ((this.state || {}).aud) this.setState({ aud: '' });
   }
   _audio(paras, title) {
@@ -536,29 +537,75 @@ class Component extends DCLogic {
       u.lang = (v && v.lang) || 'es-ES'; if (v) u.voice = v; u.rate = 0.96;
       u.onstart = () => {
         if (id !== this._aid) return;
-        if (this._hl) { this._hl.style.background = ''; this._hl = null; }
-        const el = it.pi >= 0 && document.querySelector('[data-pi="' + it.pi + '"]');
-        if (el) { el.style.background = 'rgba(111,91,69,.16)'; this._hl = el; try { el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {} }
+        this._hlClear();
+        const els = it.pi >= 0 ? Array.prototype.slice.call(document.querySelectorAll('[data-pi="' + it.pi + '"]')) : [];
+        if (els.length) { els.forEach(e => { e.style.background = 'rgba(111,91,69,.16)'; }); this._hl = els; try { els[0].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {} }
       };
-      if (n === q.length - 1) u.onend = () => { if (id === this._aid) { if (this._hl) { this._hl.style.background = ''; this._hl = null; } this.setState({ aud: '' }); } };
+      if (n === q.length - 1) u.onend = () => { if (id === this._aid) { this._hlClear(); this.setState({ aud: '' }); } };
       ss.speak(u);
     });
     this.setState({ aud: 'play' });
   }
+  _flowcut(availH, COL, GAP) {
+    const fl = this._flow, st = this.state || {};
+    if (!fl || st.open === undefined || st.open === null) return;
+    const fsz = st.fsz === undefined ? 1 : st.fsz, ik = fsz + '|' + Math.round(availH) + '|' + st.open + '|' + (document.fonts ? Array.from(document.fonts).filter(x => x.status === 'loaded').length : 0);
+    if (this._fk === ik) return; this._fk = ik;
+    const go = () => {
+      if (this._fk !== ik) return;
+      const box = document.createElement('div'); box.lang = 'es';
+      box.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;text-align:justify;hyphens:auto;-webkit-hyphens:auto;column-fill:auto;column-width:' + COL + 'px;column-gap:' + GAP + 'px;width:' + (60 * (COL + GAP)) + 'px;height:' + Math.round(availH) + 'px';
+      const ps = fl.paras.map(m => { const p = document.createElement('p'); p.style.cssText = 'margin:' + m.mt + ';font-family:' + m.fam + ';font-size:' + m.fs + ';line-height:' + m.lh + ';font-weight:' + m.fw + ';text-align:' + m.ta + ';orphans:1;widows:1'; p.textContent = m.tx; box.appendChild(p); return p; });
+      document.body.appendChild(box);
+      try {
+        const cl = box.getBoundingClientRect().left, W = COL + GAP, rg = document.createRange();
+        const colOf = (tn, o) => { const L = tn.length; for (let k = o; k < Math.min(L, o + 6); k++) { rg.setStart(tn, k); rg.setEnd(tn, k + 1); const r = rg.getClientRects(); if (r.length) return Math.floor((r[0].left - cl + 2) / W); } return -1; };
+        const starts = [null]; let last = 0, M = 1;
+        ps.forEach((p, j) => {
+          const tn = p.firstChild, L = tn.length; if (!L) return;
+          const c0 = Math.max(colOf(tn, 0), last), c1 = Math.max(colOf(tn, L - 1), c0);
+          for (let c = last + 1; c <= c0; c++) starts[c] = { p: j, o: 0 };
+          for (let c = c0 + 1; c <= c1; c++) {
+            let lo = 0, hi = L - 1;
+            while (lo < hi) { const mid = (lo + hi) >> 1; if (colOf(tn, mid) >= c) hi = mid; else lo = mid + 1; }
+            let o = lo; while (o > 0 && /\S/.test(fl.texts[j][o - 1])) o--;
+            starts[c] = { p: j, o };
+          }
+          last = c1; M = Math.max(M, c1 + 1);
+        });
+        const lens = fl.texts.map(t => t.length), T = lens.reduce((a, b) => a + b, 0);
+        const cum = b => { let a = 0; for (let k = 0; k < b.p; k++) a += lens[k]; return a + b.o; };
+        const cc = Math.min(4, M - 1); let targets;
+        targets = cc >= 4 ? [0.2, 0.42, 0.7, 0.86] : Array.from({ length: cc }, (_, k) => (k + 1) / (cc + 1));
+        const cuts = []; let prev = 0;
+        targets.forEach((tg, k) => {
+          let best = -1, bd = 1e12;
+          for (let c = prev + 1; c <= M - 1 - (targets.length - 1 - k); c++) { if (!starts[c]) continue; const d = Math.abs(cum(starts[c]) - tg * T); if (d < bd) { bd = d; best = c; } }
+          if (best > 0) { prev = best; let b = starts[best]; if (fl.texts[b.p].indexOf('## ') === 0) b = { p: b.p, o: 0 }; cuts.push(b); }
+        });
+        this.setState({ cuts, cop: st.open, cfs: fsz });
+      } finally { box.remove(); }
+    };
+    const df = document.fonts;
+    if (df && df.load) Promise.all([df.load('19px "Source Serif 4"'), df.load('600 20px "Inter Tight"')]).catch(() => {}).then(() => df.ready).then(go, go); else go();
+  }
   _measure() {
     const rs = document.querySelector('.rscroll'); if (!rs) return;
-    const availH = Math.max(240, rs.clientHeight - 194), COL = 440, GAP = 56;
+    const V = Math.max(84, (window.innerHeight - 880) / 2), availH = Math.max(240, rs.clientHeight - 2 * V), COL = 440, GAP = 56;
+    this._flowcut(availH, COL, GAP);
     rs.querySelectorAll('.msec').forEach(el => {
       el.style.alignSelf = 'flex-start'; el.style.height = 'auto'; el.style.width = COL + 'px'; el.style.columnWidth = 'auto'; el.style.columnCount = '1';
       const h1 = el.scrollHeight;
       el.style.columnCount = ''; el.style.columnWidth = COL + 'px'; el.style.height = availH + 'px'; el.style.alignSelf = 'flex-start';
-      let n = Math.max(1, Math.ceil(h1 / availH));
-      for (let t = 0; t < 8; t++) {
+      let n = Math.max(1, Math.ceil(h1 / availH) - 1);
+      for (let t = 0; t < 10; t++) {
         el.style.width = (n * COL + (n - 1) * GAP) + 'px';
         if (el.scrollWidth <= el.clientWidth + 1) break;
         n++;
       }
     });
+    const ib = rs.querySelector('[data-ib]');
+    if (ib) { ib.style.paddingBottom = ''; let mb = 0; rs.querySelectorAll('.msec p').forEach(p => { const r = p.getClientRects(); for (let k = 0; k < r.length; k++) if (r[k].width > 40) mb = Math.max(mb, r[k].bottom); }); if (mb) { const pb = rs.getBoundingClientRect().bottom - mb; if (pb > 0 && pb < 400) ib.style.paddingBottom = pb + 'px'; } }
   }
   _goto(idx) {
     const hs = document.querySelector('.hscroll'); if (!hs) return;
@@ -688,15 +735,35 @@ class Component extends DCLogic {
     const QUOTES = { '12.06.2023': 'La economía ha hecho sentir su látigo en las urnas.', '17.04.2023': 'Se trata, pues, de una década perdida para la economía mundial.' };
     const FSM = [0.9, 1, 1.14, 1.3, 1.5], fsz = s.fsz === undefined ? 1 : s.fsz, mult = FSM[fsz];
     const mkP = (tx, pi) => tx.indexOf('## ') === 0
-      ? { tx: tx.slice(3), pi, ta: 'left', mt: '18px 0 10px', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(18px,3vh,24px) * ' + mult + ')', lh: '1.25', fw: '600', col: '#012f63' }
-      : { tx, pi, ta: 'justify', mt: '0 0 ' + Math.round(14 * mult) + 'px', fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: '1.65', fw: '400', col: '#2b2722' };
+      ? { tx: tx.slice(3), pi, ta: 'left', mt: '18px 0 10px', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(18px,3vh,24px) * ' + mult + ')', lh: '1.25', fw: '600', col: '#012f63', tl: 'auto' }
+      : { tx, pi, ta: 'justify', mt: '0 0 ' + Math.round(14 * mult) + 'px', fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: '1.65', fw: '400', col: '#2b2722', tl: 'auto' };
+
+    const _lst = filtered.some(x => x.i === open) ? filtered : items.filter(x => open !== null && x.c === items[open].c);
+    const _ix = _lst.findIndex(x => x.i === open);
+    const nxt = _lst.length > 1 && _ix >= 0 ? _lst[(_ix + 1) % _lst.length] : null;
     const edTrack = [];
     if (edReader) {
       const qd = Object.keys(QUOTES).find(k => QUOTES[k] && op.fparas.join(' ').indexOf(QUOTES[k].slice(0, 28)) >= 0);
       const base = { isTitle: false, isText: false, isPair: false, isQuote: false, isBig: false, isTall: false, isEnd: false };
       const total = op.fparas.reduce((a2, t2) => a2 + t2.length, 0), cuts = [0.2, 0.42, 0.7, 0.86];
-      let acc = 0, ci = 0; const secs = [[]];
+      let acc = 0, ci = 0; let secs = [[]];
       op.fparas.forEach((tx, pi) => { secs[secs.length - 1].push(mkP(tx, pi)); acc += tx.length; if (ci < cuts.length && acc / total >= cuts[ci] && tx.indexOf('## ') !== 0) { ci++; secs.push([]); } });
+      this._flow = { paras: op.fparas.map((tx, pi) => mkP(tx, pi)), texts: op.fparas };
+      if (s.cuts && s.cuts.length && s.cop === open && s.cfs === fsz) {
+        const FP = op.fparas, B = [{ p: 0, o: 0 }].concat(s.cuts).concat([{ p: FP.length - 1, o: FP[FP.length - 1].length }]);
+        secs = [];
+        for (let b = 0; b < B.length - 1; b++) {
+          const a0 = B[b], b0 = B[b + 1], arr = [];
+          for (let p = a0.p; p <= b0.p; p++) {
+            const tx = FP[p], st = p === a0.p ? a0.o : 0, en = p === b0.p ? b0.o : tx.length;
+            if (en <= st) continue;
+            const m = mkP(tx.slice(st, en).replace(/\s+$/, ''), p);
+            if (en < tx.length && tx.indexOf('## ') !== 0) m.tl = 'justify';
+            arr.push(m);
+          }
+          secs.push(arr);
+        }
+      }
       const S = secs.filter(x => x.length).map(x => ({ ...base, isText: true, paras: x }));
       edTrack.push({ ...base, isTitle: true });
       S.forEach((sec, i) => {
@@ -738,7 +805,7 @@ class Component extends DCLogic {
       openSearch: () => this.setState({ search: true }), closeSearch: () => this.setState({ search: false }),
       setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }), esO: EN ? 0.55 : 1, enO: EN ? 1 : 0.55,
       searchOpen: search, q, onQ: e => this.setState({ q: e.target.value }),
-      hasOpen: open !== null && !edReader, edOpen: edReader, edTrack, op, opParas, closeOpen: () => { this._stopAudio(); this.setState({ open: null, web: false }); }, toWeb: () => { this._stopAudio(); this.setState({ web: true }); }, toMag: () => this.setState({ web: false }), canMag: open !== null && !!op.real && op.c === 0,
+      hasOpen: open !== null && !edReader, edOpen: edReader, edTrack, op, opParas, closeOpen: () => { this._stopAudio(); this.setState({ open: null, web: false }); }, hasNext: !!nxt, nx: nxt || { title: '' }, goNext: () => { this._stopAudio(); if (nxt) { this.setState({ open: nxt.i, web: false }); setTimeout(() => { const r = document.querySelector('.rscroll'); if (r) r.scrollLeft = 0; this._measure && this._measure(); }, 60); } }, toWeb: () => { this._stopAudio(); this.setState({ web: true }); }, toMag: () => this.setState({ web: false }), canMag: open !== null && !!op.real && op.c === 0,
       fsDown: () => this.setState({ fsz: Math.max(0, fsz - 1) }), fsUp: () => this.setState({ fsz: Math.min(4, fsz + 1) }), fsDownO: fsz <= 0 ? 0.35 : 1, fsUpO: fsz >= 4 ? 0.35 : 1,
       audPlaying: s.aud === 'play', audNotPlaying: s.aud !== 'play', audText: s.aud === 'play' ? 'Pausar' : (s.aud === 'pause' ? 'Continuar' : 'Escuchar'),
       toggleAudio: () => this._audio(op.fparas, op.title),
