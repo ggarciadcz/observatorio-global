@@ -295,7 +295,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
           <sc-if value="{{e.isText}}" hint-placeholder-val="{{ false }}">
             <div class="msec" lang="es" style="flex:0 0 auto;box-sizing:border-box;margin:var(--v) 28px;width:440px;column-width:440px;column-gap:56px;column-fill:auto;text-align:justify;hyphens:auto;-webkit-hyphens:auto">
               <sc-for list="{{e.paras}}" as="q" hint-placeholder-count="3">
-                <p data-pi="{{q.pi}}" data-po="{{q.po}}" style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};color:{{q.col}};text-align:{{q.ta}};text-align-last:{{q.tl}};orphans:1;widows:1;transition:background .4s">{{q.tx}}</p>
+                <p data-pi="{{q.pi}}" data-po="{{q.po}}" style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};color:{{q.col}};text-align:{{q.ta}};text-align-last:{{q.tl}};text-indent:{{q.ti}};orphans:1;widows:1;transition:background .4s">{{q.tx}}</p>
               </sc-for>
             </div>
           </sc-if>
@@ -568,7 +568,7 @@ class Component extends DCLogic {
       if (this._fk !== ik) return;
       const box = document.createElement('div'); box.lang = 'es';
       box.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;text-align:justify;hyphens:auto;-webkit-hyphens:auto;column-fill:auto;column-width:' + COL + 'px;column-gap:' + GAP + 'px;width:' + (60 * COL + 59 * GAP) + 'px;height:' + Math.round(availH) + 'px';
-      const ps = fl.paras.map(m => { const p = document.createElement('p'); p.style.cssText = 'margin:' + m.mt + ';font-family:' + m.fam + ';font-size:' + m.fs + ';line-height:' + m.lh + ';font-weight:' + m.fw + ';text-align:' + m.ta + ';orphans:1;widows:1'; p.textContent = m.tx; box.appendChild(p); return p; });
+      const ps = fl.paras.map(m => { const p = document.createElement('p'); p.style.cssText = 'margin:' + m.mt + ';font-family:' + m.fam + ';font-size:' + m.fs + ';line-height:' + m.lh + ';font-weight:' + m.fw + ';text-indent:' + m.ti + ';text-align:' + m.ta + ';orphans:1;widows:1'; p.textContent = m.tx; box.appendChild(p); return p; });
       document.body.appendChild(box);
       try {
         const cl = box.getBoundingClientRect().left, W = COL + GAP, rg = document.createRange();
@@ -792,8 +792,8 @@ class Component extends DCLogic {
     const FSM = [0.9, 1, 1.14, 1.3, 1.5], fsz = s.fsz === undefined ? 1 : s.fsz, mult = FSM[fsz];
     const LN = 'calc(clamp(16px,2.05vh,19px) * ' + mult + ' * 1.65)';
     const mkP = (tx, pi) => tx.indexOf('## ') === 0
-      ? { tx: tx.slice(3), pi, ta: 'left', mt: LN + ' 0 0', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(17px,2.4vh,21px) * ' + mult + ')', lh: LN, fw: '600', col: '#012f63', tl: 'auto', po: 0 }
-      : { tx, pi, ta: 'justify', mt: '0 0 ' + LN, fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: LN, fw: '400', col: '#2b2722', tl: 'auto', po: 0 };
+      ? { tx: tx.slice(3), pi, ta: 'left', mt: LN + ' 0 0', ti: '0', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(17px,2.4vh,21px) * ' + mult + ')', lh: LN, fw: '600', col: '#012f63', tl: 'auto', po: 0 }
+      : { tx, pi, ta: 'justify', mt: '0', ti: (pi === 0 || (op.fparas[pi - 1] || '').indexOf('## ') === 0) ? '0' : '1.5em', fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: LN, fw: '400', col: '#2b2722', tl: 'auto', po: 0 };
 
     const _lst = filtered.some(x => x.i === open) ? filtered : items.filter(x => open !== null && x.c === items[open].c);
     const _ix = _lst.findIndex(x => x.i === open);
@@ -814,7 +814,7 @@ class Component extends DCLogic {
           for (let p = a0.p; p <= b0.p; p++) {
             const tx = FP[p], st = p === a0.p ? a0.o : 0, en = p === b0.p ? b0.o : tx.length;
             if (en <= st) continue;
-            const m = mkP(tx.slice(st, en).replace(/\s+$/, ''), p); m.po = st;
+            const m = mkP(tx.slice(st, en).replace(/\s+$/, ''), p); m.po = st; if (st > 0) m.ti = '0';
             if (en < tx.length && tx.indexOf('## ') !== 0) m.tl = 'justify';
             arr.push(m);
           }
