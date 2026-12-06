@@ -481,13 +481,13 @@ class Component extends DCLogic {
       if (!mouse) { if (this._wr) { cancelAnimationFrame(this._wr); this._wr = 0; } hs.scrollLeft += d; return; }
       const max = hs.scrollWidth - hs.clientWidth, dd = e.deltaMode === 1 ? d * 40 : e.deltaMode === 2 ? d * hs.clientWidth : d;
       if (!this._wr || this._we !== hs) this._wt = hs.scrollLeft;
-      this._we = hs; this._wt = Math.max(0, Math.min(max, this._wt + dd * 1.1));
+      this._we = hs; this._wt = Math.max(0, Math.min(max, this._wt + dd * 1.6));
       if (!this._wr) {
         const run = () => {
           const el = this._we; if (!el || !el.isConnected) { this._wr = 0; return; }
           const cur = el.scrollLeft, diff = this._wt - cur;
-          if (Math.abs(diff) < 0.6) { el.scrollLeft = this._wt; this._wr = 0; return; }
-          el.scrollLeft = cur + diff * 0.12; this._wr = requestAnimationFrame(run);
+          if (Math.abs(diff) < 0.4) { el.scrollLeft = this._wt; this._wr = 0; return; }
+          el.scrollLeft = cur + diff * 0.075; this._wr = requestAnimationFrame(run);
         };
         this._wr = requestAnimationFrame(run);
       }
@@ -789,9 +789,10 @@ class Component extends DCLogic {
     const edReader = open !== null && op.real && op.c === 0 && !web;
     const QUOTES = { '12.06.2023': 'La economía ha hecho sentir su látigo en las urnas.', '17.04.2023': 'Se trata, pues, de una década perdida para la economía mundial.' };
     const FSM = [0.9, 1, 1.14, 1.3, 1.5], fsz = s.fsz === undefined ? 1 : s.fsz, mult = FSM[fsz];
+    const LN = 'calc(clamp(16px,2.05vh,19px) * ' + mult + ' * 1.65)';
     const mkP = (tx, pi) => tx.indexOf('## ') === 0
-      ? { tx: tx.slice(3), pi, ta: 'left', mt: '18px 0 10px', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(18px,3vh,24px) * ' + mult + ')', lh: '1.25', fw: '600', col: '#012f63', tl: 'auto', po: 0 }
-      : { tx, pi, ta: 'justify', mt: '0 0 ' + Math.round(14 * mult) + 'px', fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: '1.65', fw: '400', col: '#2b2722', tl: 'auto', po: 0 };
+      ? { tx: tx.slice(3), pi, ta: 'left', mt: LN + ' 0 0', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(17px,2.4vh,21px) * ' + mult + ')', lh: LN, fw: '600', col: '#012f63', tl: 'auto', po: 0 }
+      : { tx, pi, ta: 'justify', mt: '0 0 ' + LN, fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: LN, fw: '400', col: '#2b2722', tl: 'auto', po: 0 };
 
     const _lst = filtered.some(x => x.i === open) ? filtered : items.filter(x => open !== null && x.c === items[open].c);
     const _ix = _lst.findIndex(x => x.i === open);
