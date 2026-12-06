@@ -606,17 +606,14 @@ class Component extends DCLogic {
   _measure() {
     const rs = document.querySelector('.rscroll'); if (!rs) return;
     const V = Math.max(84, (window.innerHeight - 880) / 2), availH = Math.max(240, rs.clientHeight - 2 * V), COL = 440, GAP = 56;
-    const all = rs.querySelectorAll('.msec'), ns = [];
-    rs.querySelectorAll('.msec p[data-air]').forEach(p => { p.style.marginBottom = ''; p.removeAttribute('data-air'); });
-    const bp = Array.prototype.find.call(rs.querySelectorAll('.msec p'), p => getComputedStyle(p).fontFamily.indexOf('Serif') >= 0);
-    const LH = bp ? parseFloat(getComputedStyle(bp).lineHeight) || 0 : 0, AIR = Math.round(LH * 0.5), Hs = availH - AIR;
-    this._flowcut(Hs, COL, GAP);
+    this._flowcut(availH, COL, GAP);
+    const ns = [], all = rs.querySelectorAll('.msec');
     all.forEach((el, ei) => {
       el.style.columnFill = ei === all.length - 1 ? 'balance' : 'auto';
       el.style.alignSelf = 'flex-start'; el.style.height = 'auto'; el.style.width = COL + 'px'; el.style.columnWidth = 'auto'; el.style.columnCount = '1';
       const h1 = el.scrollHeight;
-      el.style.columnCount = ''; el.style.columnWidth = COL + 'px'; el.style.height = Hs + 'px'; el.style.alignSelf = 'flex-start';
-      let n = Math.max(1, Math.ceil(h1 / Hs) - 1);
+      el.style.columnCount = ''; el.style.columnWidth = COL + 'px'; el.style.height = availH + 'px'; el.style.alignSelf = 'flex-start';
+      let n = Math.max(1, Math.ceil(h1 / availH) - 1);
       for (let t = 0; t < 10; t++) {
         el.style.width = (n * COL + (n - 1) * GAP) + 'px';
         if (el.scrollWidth <= el.clientWidth + 1) break;
@@ -642,17 +639,6 @@ class Component extends DCLogic {
         }
         if (found) { const cuts = st.cuts.slice(); cuts[i] = found; this._fx = (this._fx || 0) + 1; this.setState({ cuts }); return; }
       }
-    }
-    if (AIR > 0) {
-      const marks = [];
-      els.forEach((el, ei) => {
-        if (ei === els.length - 1) return;
-        const b = el.getBoundingClientRect(), mid = b.top + Hs / 2, cols = {};
-        el.querySelectorAll('p').forEach(p => { const r = p.getClientRects(); for (let k = 0; k < r.length; k++) { if (r[k].height < 2) continue; const c = Math.floor((r[k].left - b.left + 2) / W); (cols[c] = cols[c] || []).push({ p, last: k === r.length - 1, bot: r[k].bottom }); } });
-        Object.keys(cols).forEach(c => { const fr = cols[c]; let best = null, bd = 1e9; for (let k = 0; k < fr.length - 1; k++) { if (!fr[k].last) continue; const d = Math.abs(fr[k].bot - mid); if (d < bd) { bd = d; best = fr[k].p; } } if (best) marks.push(best); });
-      });
-      marks.forEach(p => { p.style.marginBottom = AIR + 'px'; p.setAttribute('data-air', '1'); });
-      els.forEach((el, ei) => { if (ei < els.length - 1) el.style.height = availH + 'px'; });
     }
     const ib = rs.querySelector('[data-ib]');
     if (ib && els[0]) {
