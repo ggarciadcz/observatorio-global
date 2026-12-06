@@ -295,7 +295,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
           <sc-if value="{{e.isText}}" hint-placeholder-val="{{ false }}">
             <div class="msec" lang="es" style="flex:0 0 auto;box-sizing:border-box;margin:var(--v) 28px;width:440px;column-width:440px;column-gap:56px;column-fill:auto;text-align:justify;hyphens:auto;-webkit-hyphens:auto">
               <sc-for list="{{e.paras}}" as="q" hint-placeholder-count="3">
-                <p data-pi="{{q.pi}}" style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};color:{{q.col}};text-align:{{q.ta}};text-align-last:{{q.tl}};orphans:1;widows:1;transition:background .4s">{{q.tx}}</p>
+                <p data-pi="{{q.pi}}" data-po="{{q.po}}" style="margin:{{q.mt}};font-family:{{q.fam}};font-size:{{q.fs}};line-height:{{q.lh}};font-weight:{{q.fw}};color:{{q.col}};text-align:{{q.ta}};text-align-last:{{q.tl}};orphans:1;widows:1;transition:background .4s">{{q.tx}}</p>
               </sc-for>
             </div>
           </sc-if>
@@ -577,13 +577,14 @@ class Component extends DCLogic {
         const cum = b => { let a = 0; for (let k = 0; k < b.p; k++) a += lens[k]; return a + b.o; };
         const cc = Math.min(4, M - 1); let targets;
         targets = cc >= 4 ? [0.2, 0.42, 0.7, 0.86] : Array.from({ length: cc }, (_, k) => (k + 1) / (cc + 1));
-        const cuts = []; let prev = 0;
+        const cuts = [], cols = [0]; let prev = 0;
         targets.forEach((tg, k) => {
           let best = -1, bd = 1e12;
           for (let c = prev + 1; c <= M - 1 - (targets.length - 1 - k); c++) { if (!starts[c]) continue; const d = Math.abs(cum(starts[c]) - tg * T); if (d < bd) { bd = d; best = c; } }
-          if (best > 0) { prev = best; let b = starts[best]; if (fl.texts[b.p].indexOf('## ') === 0) b = { p: b.p, o: 0 }; cuts.push(b); }
+          if (best > 0) { prev = best; cols.push(best); let b = starts[best]; if (fl.texts[b.p].indexOf('## ') === 0) b = { p: b.p, o: 0 }; cuts.push(b); }
         });
-        this.setState({ cuts, cop: st.open, cfs: fsz });
+        cols.push(M); const ccn = cols.slice(1).map((c, k) => c - cols[k]); this._fx = 0;
+        this.setState({ cuts, ccn, cop: st.open, cfs: fsz });
       } finally { box.remove(); }
     };
     const df = document.fonts;
@@ -593,6 +594,7 @@ class Component extends DCLogic {
     const rs = document.querySelector('.rscroll'); if (!rs) return;
     const V = Math.max(84, (window.innerHeight - 880) / 2), availH = Math.max(240, rs.clientHeight - 2 * V), COL = 440, GAP = 56;
     this._flowcut(availH, COL, GAP);
+    const ns = [];
     rs.querySelectorAll('.msec').forEach(el => {
       el.style.alignSelf = 'flex-start'; el.style.height = 'auto'; el.style.width = COL + 'px'; el.style.columnWidth = 'auto'; el.style.columnCount = '1';
       const h1 = el.scrollHeight;
@@ -603,9 +605,49 @@ class Component extends DCLogic {
         if (el.scrollWidth <= el.clientWidth + 1) break;
         n++;
       }
+      ns.push(n);
     });
+    const st = this.state || {}, W = COL + GAP, rg = document.createRange();
+    const colAt = (tn, k, left) => { for (let j = k; j < Math.min(tn.length, k + 6); j++) { rg.setStart(tn, j); rg.setEnd(tn, j + 1); const r = rg.getClientRects(); if (r.length && r[0].width > 0) return Math.floor((r[0].left - left + 2) / W); } return -1; };
+    const els = Array.prototype.slice.call(rs.querySelectorAll('.msec'));
+    if (st.cuts && st.ccn && this._flow && els.length === st.cuts.length + 1 && (this._fx || 0) < 12) {
+      for (let i = 0; i < els.length - 1; i++) {
+        if (ns[i] <= st.ccn[i]) continue;
+        const left = els[i].getBoundingClientRect().left, ps = els[i].querySelectorAll('p'); let found = null;
+        for (let q = 0; q < ps.length && !found; q++) {
+          const tn = ps[q].firstChild; if (!tn || !tn.length) continue; const L = tn.length;
+          let e = L - 1; while (e > 0 && colAt(tn, e, left) < 0) e--;
+          if (colAt(tn, e, left) < st.ccn[i]) continue;
+          let lo = 0, hi = e; while (lo < hi) { const m = (lo + hi) >> 1; if (colAt(tn, m, left) >= st.ccn[i]) hi = m; else lo = m + 1; }
+          const pi = +ps[q].dataset.pi, tx = this._flow.texts[pi]; let o = (+ps[q].dataset.po || 0) + lo;
+          while (o > 0 && /\S/.test(tx[o - 1])) o--;
+          found = { p: pi, o: tx.indexOf('## ') === 0 ? 0 : o };
+        }
+        if (found) { const cuts = st.cuts.slice(); cuts[i] = found; this._fx = (this._fx || 0) + 1; this.setState({ cuts }); return; }
+      }
+    }
     const ib = rs.querySelector('[data-ib]');
-    if (ib) { ib.style.paddingBottom = ''; let mb = 0; rs.querySelectorAll('.msec p').forEach(p => { const r = p.getClientRects(); for (let k = 0; k < r.length; k++) if (r[k].width > 40) mb = Math.max(mb, r[k].bottom); }); if (mb) { const pb = rs.getBoundingClientRect().bottom - mb; if (pb > 0 && pb < 400) ib.style.paddingBottom = pb + 'px'; } }
+    if (ib && els[0]) {
+      const desc = el => { const cs = getComputedStyle(el), d = document.createElement('div'); d.style.cssText = 'position:fixed;left:-9999px;top:0;white-space:nowrap;font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight; d.textContent = 'Hx'; const pr = document.createElement('span'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; d.appendChild(pr); document.body.appendChild(d); const r = document.createRange(); r.setStart(d.firstChild, 0); r.setEnd(d.firstChild, 1); const v = r.getBoundingClientRect().bottom - pr.getBoundingClientRect().top; d.remove(); return v; };
+      const left = els[0].getBoundingClientRect().left; let cand = null;
+      const ps = els[0].querySelectorAll('p');
+      for (let q = 0; q < ps.length; q++) {
+        const tn = ps[q].firstChild; if (!tn || !tn.length) continue;
+        let e = tn.length - 1; while (e > 0 && colAt(tn, e, left) < 0) e--;
+        if (colAt(tn, 0, left) > 0) break;
+        if (colAt(tn, e, left) === 0) { cand = { p: ps[q], tn, k: e }; continue; }
+        let lo = 0, hi = e; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (colAt(tn, m, left) === 0) lo = m; else hi = m - 1; }
+        cand = { p: ps[q], tn, k: lo }; break;
+      }
+      const sl = ib.lastElementChild, stn = sl && sl.firstChild;
+      if (cand && stn && stn.length) {
+        let k = cand.k; while (k > 0 && /\s/.test(cand.tn.data[k])) k--;
+        rg.setStart(cand.tn, k); rg.setEnd(cand.tn, k + 1); const tB = rg.getBoundingClientRect().bottom - desc(cand.p);
+        rg.setStart(stn, 0); rg.setEnd(stn, 1); const sB = rg.getBoundingClientRect().bottom - desc(sl);
+        const pb = parseFloat(getComputedStyle(ib).paddingBottom) || 0, np = pb - (tB - sB);
+        if (Math.abs(tB - sB) > 0.5 && np > 0 && np < 500) ib.style.paddingBottom = np.toFixed(1) + 'px';
+      }
+    }
   }
   _goto(idx) {
     const hs = document.querySelector('.hscroll'); if (!hs) return;
@@ -735,8 +777,8 @@ class Component extends DCLogic {
     const QUOTES = { '12.06.2023': 'La economía ha hecho sentir su látigo en las urnas.', '17.04.2023': 'Se trata, pues, de una década perdida para la economía mundial.' };
     const FSM = [0.9, 1, 1.14, 1.3, 1.5], fsz = s.fsz === undefined ? 1 : s.fsz, mult = FSM[fsz];
     const mkP = (tx, pi) => tx.indexOf('## ') === 0
-      ? { tx: tx.slice(3), pi, ta: 'left', mt: '18px 0 10px', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(18px,3vh,24px) * ' + mult + ')', lh: '1.25', fw: '600', col: '#012f63', tl: 'auto' }
-      : { tx, pi, ta: 'justify', mt: '0 0 ' + Math.round(14 * mult) + 'px', fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: '1.65', fw: '400', col: '#2b2722', tl: 'auto' };
+      ? { tx: tx.slice(3), pi, ta: 'left', mt: '18px 0 10px', fam: "'Inter Tight',sans-serif", fs: 'calc(clamp(18px,3vh,24px) * ' + mult + ')', lh: '1.25', fw: '600', col: '#012f63', tl: 'auto', po: 0 }
+      : { tx, pi, ta: 'justify', mt: '0 0 ' + Math.round(14 * mult) + 'px', fam: SF, fs: 'calc(clamp(16px,2.05vh,19px) * ' + mult + ')', lh: '1.65', fw: '400', col: '#2b2722', tl: 'auto', po: 0 };
 
     const _lst = filtered.some(x => x.i === open) ? filtered : items.filter(x => open !== null && x.c === items[open].c);
     const _ix = _lst.findIndex(x => x.i === open);
@@ -757,7 +799,7 @@ class Component extends DCLogic {
           for (let p = a0.p; p <= b0.p; p++) {
             const tx = FP[p], st = p === a0.p ? a0.o : 0, en = p === b0.p ? b0.o : tx.length;
             if (en <= st) continue;
-            const m = mkP(tx.slice(st, en).replace(/\s+$/, ''), p);
+            const m = mkP(tx.slice(st, en).replace(/\s+$/, ''), p); m.po = st;
             if (en < tx.length && tx.indexOf('## ') !== 0) m.tl = 'justify';
             arr.push(m);
           }
