@@ -477,7 +477,20 @@ class Component extends DCLogic {
         if (!atStart && !atEnd) { tl.scrollLeft += d; return; }
       }
       cancelAnimationFrame(this._sa);
-      hs.scrollLeft += d;
+      const mouse = e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 40);
+      if (!mouse) { if (this._wr) { cancelAnimationFrame(this._wr); this._wr = 0; } hs.scrollLeft += d; return; }
+      const max = hs.scrollWidth - hs.clientWidth, dd = e.deltaMode === 1 ? d * 40 : e.deltaMode === 2 ? d * hs.clientWidth : d;
+      if (!this._wr || this._we !== hs) this._wt = hs.scrollLeft;
+      this._we = hs; this._wt = Math.max(0, Math.min(max, this._wt + dd * 1.1));
+      if (!this._wr) {
+        const run = () => {
+          const el = this._we; if (!el || !el.isConnected) { this._wr = 0; return; }
+          const cur = el.scrollLeft, diff = this._wt - cur;
+          if (Math.abs(diff) < 0.6) { el.scrollLeft = this._wt; this._wr = 0; return; }
+          el.scrollLeft = cur + diff * 0.12; this._wr = requestAnimationFrame(run);
+        };
+        this._wr = requestAnimationFrame(run);
+      }
     };
     document.addEventListener('wheel', this._wh, { passive: true });
     const tick = () => {
@@ -514,7 +527,7 @@ class Component extends DCLogic {
     };
     this._raf = requestAnimationFrame(tick);
   }
-  componentWillUnmount() { document.removeEventListener('mousemove', this._ym); cancelAnimationFrame(this._yr); this._killCursor(); this._stopAudio(); document.removeEventListener('wheel', this._wh); clearTimeout(this._t); cancelAnimationFrame(this._raf); cancelAnimationFrame(this._sa); }
+  componentWillUnmount() { document.removeEventListener('mousemove', this._ym); cancelAnimationFrame(this._yr); this._killCursor(); this._stopAudio(); document.removeEventListener('wheel', this._wh); clearTimeout(this._t); cancelAnimationFrame(this._raf); cancelAnimationFrame(this._sa); cancelAnimationFrame(this._wr); }
   _hlClear() { (this._hl || []).forEach(e => { e.style.background = ''; }); this._hl = null; }
   _stopAudio() {
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
@@ -653,7 +666,7 @@ class Component extends DCLogic {
     const hs = document.querySelector('.hscroll'); if (!hs) return;
     const el = hs.querySelectorAll('.pnl')[idx]; if (!el) return;
     const from = hs.scrollLeft, to = Math.max(0, el.offsetLeft), d = to - from, t0 = performance.now(), dur = Math.min(1100, 450 + Math.abs(d) / 3);
-    cancelAnimationFrame(this._sa);
+    cancelAnimationFrame(this._sa); cancelAnimationFrame(this._wr); this._wr = 0;
     const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; hs.scrollLeft = from + d * e; if (k < 1) this._sa = requestAnimationFrame(step); };
     this._sa = requestAnimationFrame(step);
   }
