@@ -607,8 +607,9 @@ class Component extends DCLogic {
     const rs = document.querySelector('.rscroll'); if (!rs) return;
     const V = Math.max(84, (window.innerHeight - 880) / 2), availH = Math.max(240, rs.clientHeight - 2 * V), COL = 440, GAP = 56;
     this._flowcut(availH, COL, GAP);
-    const ns = [];
-    rs.querySelectorAll('.msec').forEach(el => {
+    const ns = [], all = rs.querySelectorAll('.msec');
+    all.forEach((el, ei) => {
+      el.style.columnFill = ei === all.length - 1 ? 'balance' : 'auto';
       el.style.alignSelf = 'flex-start'; el.style.height = 'auto'; el.style.width = COL + 'px'; el.style.columnWidth = 'auto'; el.style.columnCount = '1';
       const h1 = el.scrollHeight;
       el.style.columnCount = ''; el.style.columnWidth = COL + 'px'; el.style.height = availH + 'px'; el.style.alignSelf = 'flex-start';
