@@ -235,7 +235,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D6AE
           </div>
         </aside>
         <section class="sbs" style="flex:1;min-width:0;overflow-y:auto;padding-bottom:32px">
-          <p style="margin:6px 0 4px;font-family:'Source Serif 4',serif;font-size:18px;color:#8a8176">{{listCount}}</p>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px" onMouseLeave="{{hvOff}}">
             <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
               <button class="srow" onClick="{{r.pick}}" onMouseEnter="{{r.hov}}" onFocus="{{r.hov}}" style="display:flex;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(43,39,34,.14);width:100%">
